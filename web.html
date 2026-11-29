@@ -1,0 +1,2261 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      CodeSutra | Simple Websites. Smart Apps. — Rewari, Haryana
+    </title>
+    <meta
+      name="description"
+      content="No complicated tech talk. Get a fast, modern website or mobile app that brings more customers to your Coaching, Shop, Gym, or School — delivered in 5 days."
+    />
+    <meta name="theme-color" content="#0F172A" />
+    <meta name="color-scheme" content="light" />
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Poppins", "sans-serif"],
+            },
+            colors: {
+              brandBlue: "#0F172A",
+              brandOrange: "#F97316",
+              brandOrangeHover: "#EA580C",
+              softSlate: "#F8FAFC",
+            },
+            boxShadow: {
+              soft: "0 12px 42px -12px rgba(15, 23, 42, 0.08)",
+              cardHover: "0 20px 50px -15px rgba(15, 23, 42, 0.14)",
+              orange: "0 12px 28px -6px rgba(249, 115, 22, 0.38)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Font Awesome for crisp UI & niche icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      html {
+        scroll-padding-top: 5.5rem;
+      }
+
+      body {
+        font-feature-settings: "ss01" on;
+        background-image: radial-gradient(
+          rgba(15, 23, 42, 0.045) 1px,
+          transparent 1px
+        );
+        background-size: 24px 24px;
+      }
+
+      a,
+      button,
+      input,
+      select,
+      textarea {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid rgba(249, 115, 22, 0.5);
+        outline-offset: 3px;
+      }
+
+      ::selection {
+        background: #f97316;
+        color: #ffffff;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .reveal {
+          opacity: 0;
+          transform: translateY(18px);
+          transition:
+            opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.is-visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        @keyframes floatSlow {
+          0%,
+          100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-6px);
+          }
+        }
+
+        .animate-float-slow {
+          animation: floatSlow 4.5s ease-in-out infinite;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-white text-brandBlue antialiased selection:bg-brandOrange selection:text-white overflow-x-hidden"
+  >
+    <!-- Toast / Notification Banner (Non-blocking UI feedback) -->
+    <div
+      id="toast-banner"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden max-w-md w-[92%] bg-brandBlue text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700/80 items-center justify-between gap-3"
+    >
+      <div class="flex items-center gap-3 text-sm font-medium">
+        <span
+          id="toast-icon"
+          class="w-7 h-7 rounded-lg bg-brandOrange/20 text-brandOrange flex items-center justify-center shrink-0"
+        >
+          <i class="fa-solid fa-check"></i>
+        </span>
+        <span id="toast-message">Action completed!</span>
+      </div>
+      <button
+        type="button"
+        onclick="hideToast()"
+        class="text-slate-400 hover:text-white p-1"
+        aria-label="Close notification"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- ==================== 1. STICKY NAVBAR ==================== -->
+    <header
+      class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/70 transition-all"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- Brand Logo -->
+          <a href="#" class="flex items-center gap-3 group focus:outline-none">
+            <svg
+              class="w-11 h-11 transition-transform duration-300 group-hover:scale-105"
+              viewBox="0 0 100 100"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-label="CodeSutra Logo"
+            >
+              <path
+                d="M68 23.5C61.8 18.8 54.1 16 45.7 16C25.4 16 9 32.4 9 52.7C9 73 25.4 89.4 45.7 89.4C55.9 89.4 65.1 85.3 71.8 78.6"
+                stroke="#0F172A"
+                stroke-width="13"
+                stroke-linecap="round"
+              />
+              <path
+                d="M38 43L28 52.5L38 62"
+                stroke="#0F172A"
+                stroke-width="6.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M58 43L68 52.5L58 62"
+                stroke="#0F172A"
+                stroke-width="6.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M51 39L45 66"
+                stroke="#0F172A"
+                stroke-width="6.5"
+                stroke-linecap="round"
+              />
+              <circle cx="80" cy="24" r="11" fill="#F97316" />
+            </svg>
+            <div class="flex flex-col">
+              <span
+                class="text-2xl font-extrabold tracking-tight text-brandBlue leading-none"
+                >Code<span class="text-brandOrange">Sutra</span></span
+              >
+              <span
+                class="text-[10px] font-semibold text-slate-500 tracking-wider uppercase mt-0.5"
+                >Simple Websites. Smart Apps.</span
+              >
+            </div>
+          </a>
+
+          <!-- Desktop Navigation Links -->
+          <nav class="hidden md:flex items-center space-x-7">
+            <a
+              href="#niches"
+              class="text-sm font-semibold text-slate-600 hover:text-brandOrange transition-colors"
+              >Who We Serve</a
+            >
+            <a
+              href="#pricing"
+              class="text-sm font-semibold text-slate-600 hover:text-brandOrange transition-colors"
+              >Pricing</a
+            >
+            <a
+              href="#demos"
+              class="text-sm font-semibold text-slate-600 hover:text-brandOrange transition-colors"
+              >Live Demos</a
+            >
+            <a
+              href="#online-payment"
+              class="text-sm font-semibold text-slate-600 hover:text-brandOrange transition-colors"
+              >Pay Online</a
+            >
+            <a
+              href="#careers"
+              class="text-sm font-semibold text-slate-600 hover:text-brandOrange transition-colors"
+              >Careers</a
+            >
+            <a
+              href="#process"
+              class="text-sm font-semibold text-slate-600 hover:text-brandOrange transition-colors"
+              >Why Us</a
+            >
+          </nav>
+
+          <!-- Desktop CTA Button -->
+          <div class="hidden md:flex items-center gap-3">
+            <a
+              href="#demo-generator"
+              class="inline-flex items-center gap-2 bg-brandOrange hover:bg-brandOrangeHover text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-orange transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Book Free Demo</span>
+            </a>
+          </div>
+
+          <!-- Mobile Hamburger Button -->
+          <div class="md:hidden flex items-center">
+            <button
+              id="mobile-menu-btn"
+              type="button"
+              class="p-3 rounded-xl text-brandBlue hover:bg-slate-100 focus:outline-none"
+              aria-label="Toggle Menu"
+              aria-expanded="false"
+            >
+              <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Drawer -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-xl"
+      >
+        <a
+          href="#niches"
+          class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange"
+          >Who We Serve</a
+        >
+        <a
+          href="#pricing"
+          class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange"
+          >Pricing</a
+        >
+        <a
+          href="#demos"
+          class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange"
+          >Live Demos</a
+        >
+        <a
+          href="#online-payment"
+          class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange"
+          >Pay Online</a
+        >
+        <a
+          href="#careers"
+          class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange"
+          >Careers</a
+        >
+        <a
+          href="#process"
+          class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange"
+          >Why Us</a
+        >
+        <div class="pt-2">
+          <a
+            href="#demo-generator"
+            class="mobile-link flex items-center justify-center gap-2 w-full bg-brandOrange hover:bg-brandOrangeHover text-white font-semibold py-3.5 rounded-xl shadow-orange"
+          >
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Book Free Demo</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section
+      class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 bg-gradient-to-b from-softSlate/95 via-white to-white overflow-hidden"
+    >
+      <!-- Decorative Subtle Background Glows -->
+      <div
+        class="absolute top-8 right-0 -mr-24 w-96 h-96 rounded-full bg-brandOrange/10 blur-3xl pointer-events-none"
+      ></div>
+      <div
+        class="absolute bottom-0 left-0 -ml-24 w-96 h-96 rounded-full bg-brandBlue/10 blur-3xl pointer-events-none"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center"
+        >
+          <!-- Left Column: Copy & CTAs -->
+          <div class="lg:col-span-7 text-center lg:text-left reveal">
+            <div
+              class="inline-flex items-center gap-2.5 bg-white border border-slate-200/90 px-4 py-2 rounded-full shadow-sm mb-6"
+            >
+              <span class="relative flex h-2.5 w-2.5">
+                <span
+                  class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandOrange opacity-75"
+                ></span>
+                <span
+                  class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brandOrange"
+                ></span>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-700">
+                Rewari, Haryana • Trusted Local Digital Partner
+              </span>
+            </div>
+
+            <h1
+              class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brandBlue tracking-tight leading-[1.13] mb-6"
+            >
+              Simple Websites.<br />
+              <span class="text-brandOrange">Smart Apps.</span>
+            </h1>
+
+            <p
+              class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8 font-normal"
+            >
+              No complicated tech talk. Get a fast, modern website or mobile app
+              that brings more customers to your
+              <strong class="text-brandBlue font-semibold"
+                >Coaching, Shop, Gym, or School</strong
+              >
+              — delivered in
+              <strong class="text-brandBlue font-semibold">5 days</strong>.
+            </p>
+
+            <!-- Primary & Secondary CTAs -->
+            <div
+              class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10"
+            >
+              <a
+                href="#demo-generator"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brandOrange hover:bg-brandOrangeHover text-white font-bold text-base px-7 py-4 rounded-2xl shadow-orange transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Get Free Demo on WhatsApp</span>
+              </a>
+              <a
+                href="#demos"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-brandBlue border-2 border-slate-200 hover:border-brandBlue/30 font-bold text-base px-7 py-4 rounded-2xl transition-all duration-200"
+              >
+                <i class="fa-solid fa-laptop-code text-brandOrange"></i>
+                <span>View Live Demos</span>
+              </a>
+            </div>
+
+            <!-- Quick Value Highlights -->
+            <div
+              class="grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 pt-5 border-t border-slate-200/80"
+            >
+              <div class="bg-white/80 rounded-2xl p-3 border border-slate-100">
+                <p class="text-xl sm:text-2xl font-extrabold text-brandBlue">
+                  ₹4,999
+                </p>
+                <p class="text-xs text-slate-500 font-medium">
+                  Websites Starting
+                </p>
+              </div>
+              <div class="bg-white/80 rounded-2xl p-3 border border-slate-100">
+                <p class="text-xl sm:text-2xl font-extrabold text-brandBlue">
+                  5 Days
+                </p>
+                <p class="text-xs text-slate-500 font-medium">Fast Launch</p>
+              </div>
+              <div class="bg-white/80 rounded-2xl p-3 border border-slate-100">
+                <p class="text-xl sm:text-2xl font-extrabold text-brandBlue">
+                  100%
+                </p>
+                <p class="text-xs text-slate-500 font-medium">Mobile Ready</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Local Business Growth & App Showcase Card -->
+          <div class="lg:col-span-5 relative reveal">
+            <div
+              class="bg-brandBlue rounded-3xl p-6 sm:p-8 text-white shadow-2xl relative border border-slate-800"
+            >
+              <!-- Floating Badge 1: 5-Day Delivery -->
+              <div
+                class="animate-float-slow absolute -top-4 -right-2 sm:-right-4 bg-brandOrange text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-2xl shadow-lg flex items-center gap-2"
+              >
+                <i class="fa-solid fa-bolt"></i>
+                <span>5-Day Delivery</span>
+              </div>
+
+              <!-- Top Bar of Mock Dashboard -->
+              <div
+                class="flex items-center justify-between pb-5 mb-6 border-b border-slate-800"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-11 h-11 rounded-xl bg-brandOrange/20 text-brandOrange flex items-center justify-center font-bold text-lg"
+                  >
+                    <i class="fa-solid fa-chart-line"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-bold text-white">
+                      Local Business Growth
+                    </p>
+                    <p class="text-xs text-slate-400">
+                      Live Customer Inquiries
+                    </p>
+                  </div>
+                </div>
+                <span
+                  class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full"
+                  >+145% Leads</span
+                >
+              </div>
+
+              <!-- Simulated Website + Mobile Preview Cards -->
+              <div class="space-y-3.5 mb-6">
+                <div
+                  class="bg-slate-800/85 hover:bg-slate-800 transition p-4 rounded-2xl border border-slate-700/70 flex items-center justify-between"
+                >
+                  <div class="flex items-center gap-3.5">
+                    <div
+                      class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shrink-0"
+                    >
+                      <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm font-semibold text-white">
+                        Direct WhatsApp Orders
+                      </p>
+                      <p class="text-xs text-slate-400">
+                        1-click inquiry from website
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    class="text-xs font-bold text-brandOrange bg-brandOrange/15 px-2.5 py-1 rounded-lg shrink-0"
+                    >Active</span
+                  >
+                </div>
+
+                <div
+                  class="bg-slate-800/85 hover:bg-slate-800 transition p-4 rounded-2xl border border-slate-700/70 flex items-center justify-between"
+                >
+                  <div class="flex items-center gap-3.5">
+                    <div
+                      class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center text-lg shrink-0"
+                    >
+                      <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm font-semibold text-white">
+                        Google Maps & Search
+                      </p>
+                      <p class="text-xs text-slate-400">
+                        Easy discovery across Rewari
+                      </p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-emerald-400 shrink-0"
+                    >Verified</span
+                  >
+                </div>
+
+                <div
+                  class="bg-slate-800/85 hover:bg-slate-800 transition p-4 rounded-2xl border border-slate-700/70 flex items-center justify-between"
+                >
+                  <div class="flex items-center gap-3.5">
+                    <div
+                      class="w-10 h-10 rounded-xl bg-brandOrange text-white flex items-center justify-center text-lg shrink-0"
+                    >
+                      <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm font-semibold text-white">
+                        Smart Android App
+                      </p>
+                      <p class="text-xs text-slate-400">
+                        Push alerts & easy admin panel
+                      </p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-slate-300 shrink-0"
+                    >₹9,999</span
+                  >
+                </div>
+              </div>
+
+              <!-- Bottom Preview Bar -->
+              <div
+                class="bg-gradient-to-r from-white/10 to-white/5 border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3"
+              >
+                <div>
+                  <p class="text-xs text-slate-300">
+                    See your brand before you pay
+                  </p>
+                  <p class="text-sm font-bold text-white">
+                    Free Homepage Demo First!
+                  </p>
+                </div>
+                <a
+                  href="#demo-generator"
+                  class="bg-brandOrange hover:bg-brandOrangeHover text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shrink-0"
+                >
+                  Try Now &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. WHO WE BUILD FOR (TARGET NICHES) ==================== -->
+    <section id="niches" class="py-20 bg-white border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-brandOrange bg-brandOrange/10 px-4 py-1.5 rounded-full"
+            >Built For Local Growth</span
+          >
+          <h2
+            class="text-3xl sm:text-4xl font-extrabold text-brandBlue mt-4 mb-4"
+          >
+            Who We Build For
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            Tailored digital solutions designed specifically to bring more
+            students, walk-in shoppers, and members to your business.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Niche 1: Coaching Institutes -->
+          <div
+            class="reveal bg-softSlate hover:bg-white rounded-3xl p-7 border border-slate-200/70 hover:border-brandOrange/40 hover:shadow-cardHover transition-all duration-300 group flex flex-col justify-between"
+          >
+            <div>
+              <div
+                class="w-14 h-14 rounded-2xl bg-brandBlue text-white group-hover:bg-brandOrange transition-colors flex items-center justify-center text-2xl mb-6 shadow-sm"
+              >
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <h3 class="text-xl font-bold text-brandBlue mb-3">
+                Coaching Institutes
+              </h3>
+              <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                Attract more admissions with a professional institute portal and
+                student app.
+              </p>
+              <ul class="space-y-2.5 text-sm text-slate-700 font-medium">
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-circle-check text-brandOrange"></i>
+                  Online Test Series &amp; Notes
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-circle-check text-brandOrange"></i>
+                  Instant Admission Inquiry Form
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-circle-check text-brandOrange"></i>
+                  Batch Schedules &amp; Results
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="selectDemoAndScroll('coaching')"
+              class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-brandOrange hover:text-brandOrangeHover transition"
+            >
+              <span>Preview Coaching Demo</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Niche 2: Retail Shops -->
+          <div
+            class="reveal bg-softSlate hover:bg-white rounded-3xl p-7 border border-slate-200/70 hover:border-brandOrange/40 hover:shadow-cardHover transition-all duration-300 group flex flex-col justify-between"
+          >
+            <div>
+              <div
+                class="w-14 h-14 rounded-2xl bg-brandBlue text-white group-hover:bg-brandOrange transition-colors flex items-center justify-center text-2xl mb-6 shadow-sm"
+              >
+                <i class="fa-solid fa-store"></i>
+              </div>
+              <h3 class="text-xl font-bold text-brandBlue mb-3">
+                Retail Shops
+              </h3>
+              <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                Turn local searchers into daily buyers with an easy online
+                product showcase.
+              </p>
+              <ul class="space-y-2.5 text-sm text-slate-700 font-medium">
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-circle-check text-brandOrange"></i>
+                  WhatsApp Product Catalog
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-circle-check text-brandOrange"></i>
+                  1-Click Direct Order Button
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-circle-check text-brandOrange"></i>
+                  Google Maps Store Direction
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="selectDemoAndScroll('retail')"
+              class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-brandOrange hover:text-brandOrangeHover transition"
+            >
+              <span>Preview Shop Demo</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Niche 3: Gyms & Fitness -->
+          <div
+            class="reveal bg-softSlate hover:bg-white rounded-3xl p-7 border border-slate-200/70 hover:border-brandOrange/40 hover:shadow-cardHover transition-all duration-300 group flex flex-col justify-between"
+          >
+            <div>
+              <div
+                class="w-14 h-14 rounded-2xl bg-brandBlue text-white group-hover:bg-brandOrange transition-colors flex items-center justify-center text-2xl mb-6 shadow-sm"
+              >
+                <i class="fa-solid fa-dumbbell"></i>
+              </div>
+              <h3 class="text-xl font-bold text-brandBlue mb-3">
+                Gyms &amp; Fitness
+              </h3>
+              <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                Showcase your equipment, trainers, and membership offers to
+                boost signups.
+              </p>
+              <ul class="space-y-2.5 text-sm text-slate-700 font-medium">
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-circle-check text-brandOrange"></i>
+                  Clear Membership Plans
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-circle-check text-brandOrange"></i>
+                  Member Transformation Gallery
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-circle-check text-brandOrange"></i>
+                  Free Trial Session Booking
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="selectDemoAndScroll('gym')"
+              class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-brandOrange hover:text-brandOrangeHover transition"
+            >
+              <span>Preview Gym Demo</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Niche 4: Schools -->
+          <div
+            class="reveal bg-softSlate hover:bg-white rounded-3xl p-7 border border-slate-200/70 hover:border-brandOrange/40 hover:shadow-cardHover transition-all duration-300 group flex flex-col justify-between"
+          >
+            <div>
+              <div
+                class="w-14 h-14 rounded-2xl bg-brandBlue text-white group-hover:bg-brandOrange transition-colors flex items-center justify-center text-2xl mb-6 shadow-sm"
+              >
+                <i class="fa-solid fa-school"></i>
+              </div>
+              <h3 class="text-xl font-bold text-brandBlue mb-3">Schools</h3>
+              <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                Build parent trust with a clean, informative school website and
+                notice board.
+              </p>
+              <ul class="space-y-2.5 text-sm text-slate-700 font-medium">
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-circle-check text-brandOrange"></i>
+                  Digital Notice Board &amp; Circulars
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-circle-check text-brandOrange"></i>
+                  Online Admission Inquiry
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-circle-check text-brandOrange"></i>
+                  Campus &amp; Event Photo Gallery
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="selectDemoAndScroll('school')"
+              class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-brandOrange hover:text-brandOrangeHover transition"
+            >
+              <span>Preview School Demo</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. TRANSPARENT PRICING SECTION ==================== -->
+    <section
+      id="pricing"
+      class="py-20 bg-softSlate/90 border-y border-slate-200/70"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-brandOrange bg-brandOrange/10 px-4 py-1.5 rounded-full"
+            >Honest &amp; Clear Pricing</span
+          >
+          <h2
+            class="text-3xl sm:text-4xl font-extrabold text-brandBlue mt-4 mb-4"
+          >
+            Clear packages. A simple way to get started.
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            Explore the starting prices, request a free demo, then reserve your
+            project with a secure online deposit.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+          <!-- Card 1: Business Website -->
+          <div
+            class="reveal bg-white rounded-3xl p-8 border border-slate-200/90 shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span
+                  class="text-xs font-bold text-brandBlue bg-slate-100 px-3.5 py-1.5 rounded-full"
+                  >Most Popular for Shops</span
+                >
+                <i class="fa-solid fa-globe text-2xl text-brandOrange"></i>
+              </div>
+              <h3 class="text-2xl font-extrabold text-brandBlue">
+                Business Website
+              </h3>
+              <p class="text-sm text-slate-500 mt-1">
+                Everything you need to get customers online fast.
+              </p>
+
+              <div class="my-6 pb-6 border-b border-slate-100">
+                <span class="text-4xl font-extrabold text-brandBlue"
+                  >₹4,999</span
+                >
+                <span class="text-sm font-semibold text-slate-500">
+                  onwards</span
+                >
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-slate-700 font-medium mb-8">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                  <span>100% Mobile-Friendly Modern Design</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                  <span>Direct WhatsApp Order / Inquiry Button</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                  <span>Google Map Location &amp; Social Media Links</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                  <span>Free SSL Security &amp; Fast Loading Speed</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                  <span><strong>5-Day Guaranteed Delivery</strong></span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onclick="selectPlanAndScroll('Business Website (₹4,999 onwards)')"
+              class="w-full py-4 px-6 rounded-2xl bg-brandBlue hover:bg-slate-800 text-white font-bold text-sm transition-all cursor-pointer"
+            >
+              Get Website Demo &rarr;
+            </button>
+          </div>
+
+          <!-- Card 2: Smart Mobile App (Highlighted) -->
+          <div
+            class="reveal bg-brandBlue text-white rounded-3xl p-8 shadow-2xl flex flex-col justify-between relative border-2 border-brandOrange lg:-translate-y-2"
+          >
+            <div
+              class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brandOrange text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md whitespace-nowrap"
+            >
+              Best for Coaching &amp; Stores
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span
+                  class="text-xs font-bold text-brandOrange bg-brandOrange/15 px-3.5 py-1.5 rounded-full"
+                  >Android App</span
+                >
+                <i
+                  class="fa-solid fa-mobile-screen text-2xl text-brandOrange"
+                ></i>
+              </div>
+              <h3 class="text-2xl font-extrabold text-white">
+                Smart Mobile App
+              </h3>
+              <p class="text-sm text-slate-300 mt-1">
+                Stay directly on your customers' &amp; students' phones.
+              </p>
+
+              <div class="my-6 pb-6 border-b border-slate-800">
+                <span class="text-4xl font-extrabold text-white">₹9,999</span>
+                <span class="text-sm font-semibold text-slate-400">
+                  onwards</span
+                >
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-slate-200 font-medium mb-8">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-brandOrange mt-1"></i>
+                  <span>Custom Branded Android App (APK + Store)</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-brandOrange mt-1"></i>
+                  <span>Instant Push Notifications for Offers/Notices</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-brandOrange mt-1"></i>
+                  <span>Easy Admin Panel to Update Content Yourself</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-brandOrange mt-1"></i>
+                  <span>Play Store Publishing Assistance</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-brandOrange mt-1"></i>
+                  <span><strong>Free 30-Day Technical Support</strong></span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onclick="selectPlanAndScroll('Smart Mobile App (₹9,999 onwards)')"
+              class="w-full py-4 px-6 rounded-2xl bg-brandOrange hover:bg-brandOrangeHover text-white font-bold text-sm shadow-orange transition-all cursor-pointer"
+            >
+              Get App Demo &rarr;
+            </button>
+          </div>
+
+          <!-- Card 3: Website + App Growth Combo (Completed 3rd Card) -->
+          <div
+            class="reveal bg-white rounded-3xl p-8 border border-slate-200/90 shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span
+                  class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-3.5 py-1.5 rounded-full"
+                  >Complete Brand Bundle</span
+                >
+                <i class="fa-solid fa-rocket text-2xl text-brandOrange"></i>
+              </div>
+              <h3 class="text-2xl font-extrabold text-brandBlue">
+                Website + App Combo
+              </h3>
+              <p class="text-sm text-slate-500 mt-1">
+                Dominate local search &amp; mobile engagement together.
+              </p>
+
+              <div class="my-6 pb-6 border-b border-slate-100">
+                <span class="text-4xl font-extrabold text-brandBlue"
+                  >₹12,999</span
+                >
+                <span class="text-sm font-semibold text-slate-500">
+                  onwards</span
+                >
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-slate-700 font-medium mb-8">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                  <span>Everything in Business Website + Android App</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                  <span>Synced Catalog, Notices &amp; Lead Capture</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                  <span>Google Business Profile Setup &amp; Optimization</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                  <span>Custom Logo Touch-up &amp; Banner Graphics</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                  <span><strong>Priority Support + 60-Day Care</strong></span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onclick="
+                selectPlanAndScroll('Website + App Combo (₹12,999 onwards)')
+              "
+              class="w-full py-4 px-6 rounded-2xl bg-brandBlue hover:bg-slate-800 text-white font-bold text-sm transition-all cursor-pointer"
+            >
+              Get Combo Demo &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. INTERACTIVE LIVE DEMOS SHOWCASE ==================== -->
+    <section id="demos" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-brandOrange bg-brandOrange/10 px-4 py-1.5 rounded-full"
+            >Interactive Sample Previews</span
+          >
+          <h2
+            class="text-3xl sm:text-4xl font-extrabold text-brandBlue mt-4 mb-4"
+          >
+            See What Your Business Can Look Like
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            Switch between categories below to explore sample layouts built for
+            businesses like yours.
+          </p>
+        </div>
+
+        <!-- Category Switcher Tabs -->
+        <div
+          class="flex flex-wrap items-center justify-center gap-2.5 mb-10 reveal"
+          role="tablist"
+          aria-label="Live demo categories"
+        >
+          <button
+            type="button"
+            data-demo-tab="coaching"
+            onclick="switchDemo('coaching')"
+            class="demo-tab active-tab inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold bg-brandBlue text-white shadow-md transition-all cursor-pointer"
+          >
+            <i class="fa-solid fa-graduation-cap text-brandOrange"></i>
+            <span>Coaching Institute</span>
+          </button>
+          <button
+            type="button"
+            data-demo-tab="retail"
+            onclick="switchDemo('retail')"
+            class="demo-tab inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold bg-softSlate text-slate-700 hover:bg-slate-200/70 transition-all cursor-pointer"
+          >
+            <i class="fa-solid fa-store text-brandOrange"></i>
+            <span>Retail Store</span>
+          </button>
+          <button
+            type="button"
+            data-demo-tab="gym"
+            onclick="switchDemo('gym')"
+            class="demo-tab inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold bg-softSlate text-slate-700 hover:bg-slate-200/70 transition-all cursor-pointer"
+          >
+            <i class="fa-solid fa-dumbbell text-brandOrange"></i>
+            <span>Fitness Gym</span>
+          </button>
+          <button
+            type="button"
+            data-demo-tab="school"
+            onclick="switchDemo('school')"
+            class="demo-tab inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold bg-softSlate text-slate-700 hover:bg-slate-200/70 transition-all cursor-pointer"
+          >
+            <i class="fa-solid fa-school text-brandOrange"></i>
+            <span>School Portal</span>
+          </button>
+        </div>
+
+        <!-- Browser Frame Preview -->
+        <div
+          class="reveal max-w-5xl mx-auto rounded-3xl border border-slate-200 bg-white shadow-2xl overflow-hidden"
+        >
+          <!-- Browser Top Chrome -->
+          <div
+            class="bg-slate-100 border-b border-slate-200 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3"
+          >
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+            </div>
+            <div
+              id="demo-url-bar"
+              class="bg-white border border-slate-200/90 text-slate-600 text-xs font-medium px-4 py-1.5 rounded-xl flex items-center gap-2 max-w-md w-full justify-center truncate"
+            >
+              <i class="fa-solid fa-lock text-emerald-600 text-[11px]"></i>
+              <span id="demo-url-text">https://sankalp-academy-rmj.in</span>
+            </div>
+            <span
+              class="text-[11px] font-bold uppercase tracking-wider text-brandOrange bg-brandOrange/10 px-3 py-1 rounded-full"
+              >Sample UI</span
+            >
+          </div>
+
+          <!-- Dynamic Demo Content -->
+          <div
+            id="demo-stage"
+            class="p-6 sm:p-10 bg-gradient-to-br from-white via-softSlate/50 to-white"
+          >
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. INTERACTIVE WHATSAPP DEMO GENERATOR ==================== -->
+    <section
+      id="demo-generator"
+      class="py-20 bg-brandBlue text-white relative overflow-hidden"
+    >
+      <div
+        class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brandOrange/15 blur-3xl pointer-events-none"
+      ></div>
+      <div
+        class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-sky-400/10 blur-3xl pointer-events-none"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Left Column: Form -->
+          <div class="lg:col-span-7 reveal">
+            <span
+              class="text-xs font-bold uppercase tracking-widest text-brandOrange bg-brandOrange/15 px-4 py-1.5 rounded-full"
+              >Zero Commitment • Free Preview</span
+            >
+            <h2
+              class="text-3xl sm:text-4xl font-extrabold text-white mt-4 mb-3"
+            >
+              Request Your Free Demo on WhatsApp
+            </h2>
+            <p class="text-slate-300 text-base mb-8 max-w-2xl">
+              Fill in your business details below. We'll prepare a tailored demo
+              concept and send it directly to WhatsApp.
+            </p>
+
+            <form
+              id="whatsapp-demo-form"
+              onsubmit="handleDemoSubmit(event)"
+              class="bg-slate-900/75 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl"
+            >
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label
+                    for="biz-name"
+                    class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2"
+                    >Your Name / Business Name *</label
+                  >
+                  <input
+                    id="biz-name"
+                    type="text"
+                    required
+                    placeholder="e.g., Sharma Electronics"
+                    oninput="updateLiveMessagePreview()"
+                    class="w-full bg-slate-800/90 border border-slate-700 focus:border-brandOrange text-white placeholder-slate-400 rounded-xl px-4 py-3.5 text-sm font-medium transition"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="biz-phone"
+                    class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2"
+                    >WhatsApp Number *</label
+                  >
+                  <input
+                    id="biz-phone"
+                    type="tel"
+                    required
+                    placeholder="e.g., 98290XXXXX"
+                    oninput="updateLiveMessagePreview()"
+                    class="w-full bg-slate-800/90 border border-slate-700 focus:border-brandOrange text-white placeholder-slate-400 rounded-xl px-4 py-3.5 text-sm font-medium transition"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label
+                    for="biz-category"
+                    class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2"
+                    >Business Type</label
+                  >
+                  <select
+                    id="biz-category"
+                    onchange="updateLiveMessagePreview()"
+                    class="w-full bg-slate-800/90 border border-slate-700 focus:border-brandOrange text-white rounded-xl px-4 py-3.5 text-sm font-medium transition"
+                  >
+                    <option value="Coaching Institute">
+                      Coaching Institute
+                    </option>
+                    <option value="Retail Shop / Store">
+                      Retail Shop / Store
+                    </option>
+                    <option value="Gym & Fitness Center">
+                      Gym &amp; Fitness Center
+                    </option>
+                    <option value="School / Academy">School / Academy</option>
+                    <option value="Other Local Business">
+                      Other Local Business
+                    </option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    for="biz-plan"
+                    class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2"
+                    >Preferred Package</label
+                  >
+                  <select
+                    id="biz-plan"
+                    onchange="updateLiveMessagePreview()"
+                    class="w-full bg-slate-800/90 border border-slate-700 focus:border-brandOrange text-white rounded-xl px-4 py-3.5 text-sm font-medium transition"
+                  >
+                    <option value="Business Website (₹4,999 onwards)">
+                      Business Website (₹4,999 onwards)
+                    </option>
+                    <option value="Smart Mobile App (₹9,999 onwards)">
+                      Smart Mobile App (₹9,999 onwards)
+                    </option>
+                    <option value="Website + App Combo (₹12,999 onwards)">
+                      Website + App Combo (₹12,999 onwards)
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label
+                  for="biz-city"
+                  class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2"
+                  >City / Area</label
+                >
+                <input
+                  id="biz-city"
+                  type="text"
+                  value="Rewari, Haryana"
+                  oninput="updateLiveMessagePreview()"
+                  class="w-full bg-slate-800/90 border border-slate-700 focus:border-brandOrange text-white placeholder-slate-400 rounded-xl px-4 py-3.5 text-sm font-medium transition"
+                />
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button
+                  type="submit"
+                  class="flex-1 inline-flex items-center justify-center gap-2.5 bg-brandOrange hover:bg-brandOrangeHover text-white font-bold text-sm sm:text-base px-6 py-4 rounded-2xl shadow-orange transition-all cursor-pointer"
+                >
+                  <i class="fa-brands fa-whatsapp text-xl"></i>
+                  <span>Send Demo Request on WhatsApp</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="copyGeneratedMessage()"
+                  class="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm px-5 py-4 rounded-2xl border border-slate-700 transition cursor-pointer"
+                >
+                  <i class="fa-regular fa-copy"></i>
+                  <span>Copy Text</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column: Live WhatsApp Message Preview -->
+          <div class="lg:col-span-5 reveal">
+            <div
+              class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl"
+            >
+              <div
+                class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800"
+              >
+                <div class="flex items-center gap-2.5">
+                  <span
+                    class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center"
+                  >
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                  </span>
+                  <div>
+                    <p class="text-sm font-bold text-white">WhatsApp Preview</p>
+                    <p class="text-[11px] text-slate-400">
+                      Ready to send to CodeSutra
+                    </p>
+                  </div>
+                </div>
+                <span
+                  class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full"
+                  >Live</span
+                >
+              </div>
+
+              <div
+                class="bg-[#0b141a] rounded-2xl p-4 border border-slate-800/80 text-xs sm:text-sm text-slate-100 leading-relaxed whitespace-pre-line font-normal"
+                id="wa-message-preview"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. ONLINE PAYMENT / DEPOSIT SECTION ==================== -->
+    <section
+      id="online-payment"
+      class="py-20 bg-softSlate/90 border-b border-slate-200/70"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-brandOrange bg-brandOrange/10 px-4 py-1.5 rounded-full"
+            >Simple Project Reservation</span
+          >
+          <h2
+            class="text-3xl sm:text-4xl font-extrabold text-brandBlue mt-4 mb-4"
+          >
+            Pay Online &amp; Start Your 5-Day Build
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            Happy with your free demo? Lock in your slot with a token deposit or
+            full milestone payment via UPI.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left: Milestone & UPI Details -->
+          <div
+            class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/90 shadow-soft flex flex-col justify-between reveal"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-extrabold text-brandBlue">
+                  How Payments Work (No Hidden Charges)
+                </h3>
+                <span
+                  class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200/60"
+                >
+                  UPI Friendly
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                <div
+                  class="p-4 rounded-2xl bg-softSlate border border-slate-200/60"
+                >
+                  <span class="text-xs font-extrabold text-brandOrange"
+                    >STEP 01</span
+                  >
+                  <p class="text-sm font-bold text-brandBlue mt-1">Free Demo</p>
+                  <p class="text-xs text-slate-600 mt-1">
+                    Preview homepage layout before paying.
+                  </p>
+                </div>
+                <div
+                  class="p-4 rounded-2xl bg-softSlate border border-slate-200/60"
+                >
+                  <span class="text-xs font-extrabold text-brandOrange"
+                    >STEP 02</span
+                  >
+                  <p class="text-sm font-bold text-brandBlue mt-1">
+                    50% Advance
+                  </p>
+                  <p class="text-xs text-slate-600 mt-1">
+                    Reserve slot &amp; start full build.
+                  </p>
+                </div>
+                <div
+                  class="p-4 rounded-2xl bg-softSlate border border-slate-200/60"
+                >
+                  <span class="text-xs font-extrabold text-brandOrange"
+                    >STEP 03</span
+                  >
+                  <p class="text-sm font-bold text-brandBlue mt-1">
+                    Go Live in 5 Days
+                  </p>
+                  <p class="text-xs text-slate-600 mt-1">
+                    Balance after launch approval.
+                  </p>
+                </div>
+              </div>
+
+              <!-- UPI ID Copy Box -->
+              <div
+                class="bg-brandBlue text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              >
+                <div>
+                  <p
+                    class="text-xs uppercase tracking-wider text-slate-400 font-semibold"
+                  >
+                    Official UPI ID (CodeSutra)
+                  </p>
+                  <p
+                    id="upi-id-value"
+                    class="text-base sm:text-lg font-extrabold text-brandOrange mt-0.5"
+                  >
+                    codesutra.rmj@upi
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onclick="copyUpiId()"
+                  class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer shrink-0"
+                >
+                  <i class="fa-regular fa-copy"></i>
+                  <span>Copy UPI ID</span>
+                </button>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-500 mt-6">
+              Tip: After making a UPI payment, share the payment screenshot on
+              WhatsApp so we can start your onboarding immediately.
+            </p>
+          </div>
+
+          <!-- Right: Quick Deposit Calculator / Action Card -->
+          <div
+            class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/90 shadow-soft flex flex-col justify-between reveal"
+          >
+            <div>
+              <h3 class="text-xl font-extrabold text-brandBlue mb-2">
+                Select Deposit Amount
+              </h3>
+              <p class="text-sm text-slate-500 mb-6">
+                Choose a quick starting deposit or custom amount.
+              </p>
+
+              <div class="grid grid-cols-3 gap-3 mb-5">
+                <button
+                  type="button"
+                  onclick="setDepositAmount(1500)"
+                  class="deposit-preset py-3 rounded-xl border-2 border-slate-200 hover:border-brandOrange font-bold text-sm text-brandBlue transition cursor-pointer"
+                >
+                  ₹1,500
+                </button>
+                <button
+                  type="button"
+                  onclick="setDepositAmount(2500)"
+                  class="deposit-preset py-3 rounded-xl border-2 border-brandOrange bg-brandOrange/10 font-bold text-sm text-brandBlue transition cursor-pointer"
+                >
+                  ₹2,500
+                </button>
+                <button
+                  type="button"
+                  onclick="setDepositAmount(5000)"
+                  class="deposit-preset py-3 rounded-xl border-2 border-slate-200 hover:border-brandOrange font-bold text-sm text-brandBlue transition cursor-pointer"
+                >
+                  ₹5,000
+                </button>
+              </div>
+
+              <label
+                for="deposit-custom"
+                class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2"
+                >Amount (INR ₹)</label
+              >
+              <input
+                id="deposit-custom"
+                type="number"
+                min="500"
+                step="100"
+                value="2500"
+                class="w-full bg-softSlate border border-slate-200 focus:border-brandOrange rounded-xl px-4 py-3 text-base font-bold text-brandBlue mb-6"
+              />
+            </div>
+
+            <div class="space-y-3">
+              <button
+                type="button"
+                onclick="confirmDepositOnWhatsApp()"
+                class="w-full inline-flex items-center justify-center gap-2 bg-brandOrange hover:bg-brandOrangeHover text-white font-bold text-sm py-4 px-6 rounded-2xl shadow-orange transition cursor-pointer"
+              >
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Confirm Payment via WhatsApp</span>
+              </button>
+              <p class="text-[11px] text-center text-slate-500">
+                No payment gateway surcharge • Direct confirmation with
+                CodeSutra
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. WHY CHOOSE CODESUTRA / PROCESS ==================== -->
+    <section id="process" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-brandOrange bg-brandOrange/10 px-4 py-1.5 rounded-full"
+            >Simple &amp; Reliable</span
+          >
+          <h2
+            class="text-3xl sm:text-4xl font-extrabold text-brandBlue mt-4 mb-4"
+          >
+            Why Local Businesses Trust CodeSutra
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            Designed for busy shop owners, educators, and founders who want
+            results without confusing technical jargon.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <div
+            class="reveal bg-softSlate rounded-3xl p-7 border border-slate-200/70"
+          >
+            <div
+              class="w-12 h-12 rounded-2xl bg-brandOrange/15 text-brandOrange flex items-center justify-center text-xl font-extrabold mb-5"
+            >
+              1
+            </div>
+            <h3 class="text-xl font-bold text-brandBlue mb-2">
+              Free Demo Before Commitment
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              See how your business looks online first. We keep things clear,
+              visual, and easy to understand in plain language.
+            </p>
+          </div>
+
+          <div
+            class="reveal bg-softSlate rounded-3xl p-7 border border-slate-200/70"
+          >
+            <div
+              class="w-12 h-12 rounded-2xl bg-brandOrange/15 text-brandOrange flex items-center justify-center text-xl font-extrabold mb-5"
+            >
+              2
+            </div>
+            <h3 class="text-xl font-bold text-brandBlue mb-2">
+              Fast 5-Day Turnaround
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              No months-long delays. Your mobile-ready website or smart app is
+              crafted and launched rapidly so you start getting leads sooner.
+            </p>
+          </div>
+
+          <div
+            class="reveal bg-softSlate rounded-3xl p-7 border border-slate-200/70"
+          >
+            <div
+              class="w-12 h-12 rounded-2xl bg-brandOrange/15 text-brandOrange flex items-center justify-center text-xl font-extrabold mb-5"
+            >
+              3
+            </div>
+            <h3 class="text-xl font-bold text-brandBlue mb-2">
+              Local Support You Can Reach
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Serving Rewari and nearby towns with responsive help for
+              updates, WhatsApp integration, and growing your online presence.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CAREERS ==================== -->
+    <section id="careers" class="scroll-mt-24 bg-softSlate py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft lg:grid-cols-12"
+        >
+          <div class="bg-brandBlue p-8 text-white sm:p-10 lg:col-span-5">
+            <span
+              class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-orange-300"
+              ><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Careers
+              at CodeSutra</span
+            >
+            <h2 class="mt-6 text-3xl font-extrabold leading-tight sm:text-4xl">
+              Build useful things for
+              <span class="text-brandOrange">real businesses.</span>
+            </h2>
+            <p class="mt-5 text-sm leading-relaxed text-slate-300 sm:text-base">
+              We make websites and apps that help local businesses connect with
+              their customers. If you care about thoughtful design, clean code,
+              or making technology easier to use, tell us a little about
+              yourself.
+            </p>
+            <div class="mt-8 space-y-4 text-sm text-slate-200">
+              <p>
+                <i
+                  class="fa-solid fa-code mr-3 w-5 text-brandOrange"
+                  aria-hidden="true"
+                ></i
+                >Web development and integrations
+              </p>
+              <p>
+                <i
+                  class="fa-solid fa-pen-ruler mr-3 w-5 text-brandOrange"
+                  aria-hidden="true"
+                ></i
+                >UI and visual design
+              </p>
+              <p>
+                <i
+                  class="fa-solid fa-mobile-screen-button mr-3 w-5 text-brandOrange"
+                  aria-hidden="true"
+                ></i
+                >Mobile, product, client and growth
+              </p>
+            </div>
+            <p
+              class="mt-8 border-t border-white/10 pt-5 text-xs leading-relaxed text-slate-400"
+            >
+              Share your profile for current or future opportunities. We’ll
+              discuss role details directly.
+            </p>
+          </div>
+          <div class="p-7 sm:p-10 lg:col-span-7">
+            <span
+              class="text-xs font-bold uppercase tracking-widest text-brandOrange"
+              >Start a conversation</span
+            >
+            <h3 class="mt-3 text-2xl font-extrabold text-brandBlue">
+              Tell us about you.
+            </h3>
+            <p class="mt-2 mb-6 text-sm text-slate-600">
+              Add a short introduction and a link to your work. We’ll prepare a
+              WhatsApp draft for you to review.
+            </p>
+            <form id="career-form" class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="career-name" class="mb-2 block text-sm font-bold"
+                  >Your name</label
+                ><input
+                  id="career-name"
+                  name="name"
+                  autocomplete="name"
+                  maxlength="80"
+                  required
+                  placeholder="Full name"
+                  class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-brandOrange focus:ring-2 focus:ring-brandOrange/20"
+                />
+              </div>
+              <div>
+                <label for="career-email" class="mb-2 block text-sm font-bold"
+                  >Email address</label
+                ><input
+                  id="career-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="120"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-brandOrange focus:ring-2 focus:ring-brandOrange/20"
+                />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="career-area" class="mb-2 block text-sm font-bold"
+                  >Area of interest</label
+                ><select
+                  id="career-area"
+                  name="area"
+                  class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-brandOrange focus:ring-2 focus:ring-brandOrange/20"
+                >
+                  <option>Web development</option>
+                  <option>UI and visual design</option>
+                  <option>Mobile and product</option>
+                  <option>Client and growth</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label
+                  for="career-portfolio"
+                  class="mb-2 block text-sm font-bold"
+                  >Portfolio, GitHub, or LinkedIn
+                  <span class="font-normal text-slate-400"
+                    >(optional)</span
+                  ></label
+                ><input
+                  id="career-portfolio"
+                  name="portfolio"
+                  type="url"
+                  maxlength="300"
+                  placeholder="https://"
+                  class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-brandOrange focus:ring-2 focus:ring-brandOrange/20"
+                />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="career-note" class="mb-2 block text-sm font-bold"
+                  >A short introduction</label
+                ><textarea
+                  id="career-note"
+                  name="note"
+                  rows="3"
+                  maxlength="500"
+                  required
+                  placeholder="What do you enjoy working on?"
+                  class="w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-brandOrange focus:ring-2 focus:ring-brandOrange/20"
+                ></textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <button
+                  type="submit"
+                  class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-4 text-sm font-bold text-white transition hover:bg-emerald-700 sm:w-auto"
+                >
+                  <i
+                    class="fa-brands fa-whatsapp text-lg"
+                    aria-hidden="true"
+                  ></i
+                  >Prepare WhatsApp application
+                </button>
+                <p
+                  id="career-status"
+                  class="mt-3 min-h-5 text-sm text-slate-500"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </form>
+            <p class="mt-3 text-xs leading-relaxed text-slate-500">
+              Opening WhatsApp puts your details in a draft. Nothing is sent to
+              CodeSutra until you review it and tap Send.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. FOOTER ==================== -->
+    <footer
+      class="bg-brandBlue text-white pt-16 pb-10 border-t border-slate-800"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-800"
+        >
+          <!-- Brand Column -->
+          <div class="md:col-span-5">
+            <a href="#" class="inline-flex items-center gap-3 mb-4">
+              <svg
+                class="w-10 h-10"
+                viewBox="0 0 100 100"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="CodeSutra Logo"
+              >
+                <path
+                  d="M68 23.5C61.8 18.8 54.1 16 45.7 16C25.4 16 9 32.4 9 52.7C9 73 25.4 89.4 45.7 89.4C55.9 89.4 65.1 85.3 71.8 78.6"
+                  stroke="#FFFFFF"
+                  stroke-width="13"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M38 43L28 52.5L38 62"
+                  stroke="#FFFFFF"
+                  stroke-width="6.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M58 43L68 52.5L58 62"
+                  stroke="#FFFFFF"
+                  stroke-width="6.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M51 39L45 66"
+                  stroke="#FFFFFF"
+                  stroke-width="6.5"
+                  stroke-linecap="round"
+                />
+                <circle cx="80" cy="24" r="11" fill="#F97316" />
+              </svg>
+              <div>
+                <span class="text-xl font-extrabold tracking-tight text-white"
+                  >Code<span class="text-brandOrange">Sutra</span></span
+                >
+                <p class="text-[11px] text-slate-400">
+                  Simple Websites. Smart Apps.
+                </p>
+              </div>
+            </a>
+            <p class="text-sm text-slate-300 max-w-md leading-relaxed">
+              Helping Coaching Institutes, Retail Shops, Gyms, and Schools in
+              Rewari, Haryana grow with clean, fast websites and mobile
+              apps.
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="md:col-span-3">
+            <h4
+              class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4"
+            >
+              Quick Navigation
+            </h4>
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li>
+                <a href="#niches" class="hover:text-brandOrange transition"
+                  >Who We Serve</a
+                >
+              </li>
+              <li>
+                <a href="#pricing" class="hover:text-brandOrange transition"
+                  >Transparent Pricing</a
+                >
+              </li>
+              <li>
+                <a href="#demos" class="hover:text-brandOrange transition"
+                  >Live Demos</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#online-payment"
+                  class="hover:text-brandOrange transition"
+                  >Pay Online</a
+                >
+              </li>
+              <li>
+                <a href="#careers" class="hover:text-brandOrange transition"
+                  >Careers</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#demo-generator"
+                  class="hover:text-brandOrange transition"
+                  >Book Free Demo</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact & Location -->
+          <div class="md:col-span-4">
+            <h4
+              class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4"
+            >
+              Location &amp; Direct Connect
+            </h4>
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-location-dot text-brandOrange mt-1"></i>
+                <span>Rewari, Haryana, India</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-brands fa-whatsapp text-brandOrange text-base"></i>
+                <a
+                  href="#demo-generator"
+                  class="hover:text-brandOrange transition font-medium"
+                >
+                  Instant WhatsApp Demo Desk
+                </a>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bolt text-brandOrange"></i>
+                <span>Standard Delivery: 5 Business Days</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Attribution Bar -->
+        <div
+          class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400"
+        >
+          <p>
+            © <span id="current-year">2026</span>
+            <strong class="text-white font-semibold">CodeSutra</strong>. Crafted
+            by
+            <strong class="text-brandOrange font-semibold">Vinay Kumar</strong>.
+          </p>
+          <p>Rewari, Haryana • All Rights Reserved</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+      // Default WhatsApp number for CodeSutra inquiries (replace with active business number when deploying)
+      const CODESUTRA_WHATSAPP = "919829000000";
+
+      document
+        .getElementById("career-form")
+        ?.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const form = event.currentTarget;
+          if (!form.reportValidity()) return;
+          const values = new FormData(form);
+          const message = [
+            "Hello CodeSutra! I'd like to introduce myself for career opportunities.",
+            "",
+            `Name: ${values.get("name").trim()}`,
+            `Email: ${values.get("email").trim()}`,
+            `Area of interest: ${values.get("area")}`,
+            `Portfolio: ${values.get("portfolio").trim() || "Not provided"}`,
+            "",
+            `Introduction: ${values.get("note").trim()}`,
+          ].join("\n");
+          document.getElementById("career-status").textContent =
+            "WhatsApp is opening with your draft. Review it and press Send there when you're ready.";
+          window.open(
+            `https://wa.me/${CODESUTRA_WHATSAPP}?text=${encodeURIComponent(message)}`,
+            "_blank",
+            "noopener,noreferrer",
+          );
+        });
+
+      // Demo showcase data for each local business category
+      const DEMO_PRESETS = {
+        coaching: {
+          url: "https://sankalp-coaching-rmj.in",
+          badge: "Coaching & Test Portal",
+          headline: "Crack Board & Competitive Exams With Structured Batches",
+          subtext:
+            "Daily practice sheets, weekly test series, instant result alerts, and 1-tap admission counseling for students in Rewari.",
+          metrics: [
+            { label: "Active Batches", value: "12+" },
+            { label: "Weekly Tests", value: "Every Sun" },
+            { label: "Inquiry Flow", value: "WhatsApp" },
+          ],
+          highlights: [
+            "Online Admission & Batch Inquiry Form",
+            "Downloadable Notes & Announcement Board",
+            "Student App Push Notifications",
+          ],
+          ctaText: "Request Coaching Demo",
+          planValue: "Smart Mobile App (₹9,999 onwards)",
+          categoryValue: "Coaching Institute",
+        },
+        retail: {
+          url: "https://sharma-electronics-rmj.in",
+          badge: "Local Retail & Catalog",
+          headline: "Browse Daily Offers & Order Directly on WhatsApp",
+          subtext:
+            "Showcase featured products, festive discounts, store timings, and exact Google Maps directions so local shoppers buy with confidence.",
+          metrics: [
+            { label: "Product Showcase", value: "Mobile-First" },
+            { label: "Order Mode", value: "1-Tap WA" },
+            { label: "Store Map", value: "Integrated" },
+          ],
+          highlights: [
+            "Category Cards With Price & Offer Tags",
+            "Direct WhatsApp Cart / Inquiry Message",
+            "Fast Turnaround in 5 Days",
+          ],
+          ctaText: "Request Retail Shop Demo",
+          planValue: "Business Website (₹4,999 onwards)",
+          categoryValue: "Retail Shop / Store",
+        },
+        gym: {
+          url: "https://ironpulse-fitness-rmj.in",
+          badge: "Gym & Membership Plans",
+          headline: "Transform Your Fitness With Clear Plans & Free Trials",
+          subtext:
+            "Highlight strength & cardio zones, certified trainers, monthly/quarterly packages, and book free trial sessions in seconds.",
+          metrics: [
+            { label: "Trial Booking", value: "Instant" },
+            { label: "Plan Tiers", value: "1M / 3M / 1Y" },
+            { label: "Member Alerts", value: "App Ready" },
+          ],
+          highlights: [
+            "Transparent Membership Pricing Cards",
+            "Facility & Transformation Showcase",
+            "Direct Trainer & Trial Slot Booking",
+          ],
+          ctaText: "Request Gym Demo",
+          planValue: "Website + App Combo (₹12,999 onwards)",
+          categoryValue: "Gym & Fitness Center",
+        },
+        school: {
+          url: "https://aravali-public-school-rmj.in",
+          badge: "School & Parent Portal",
+          headline: "Keep Parents Informed With Circulars, Events & Admissions",
+          subtext:
+            "A clean, trustworthy school presence featuring admission guidelines, academic notices, campus highlights, and parent contact details.",
+          metrics: [
+            { label: "Notice Board", value: "Live Updates" },
+            { label: "Admissions", value: "Online Form" },
+            { label: "Parent Trust", value: "Verified Info" },
+          ],
+          highlights: [
+            "Digital Circulars & Holiday Notices",
+            "Admission Inquiry & Prospectus Info",
+            "Campus & Annual Function Gallery",
+          ],
+          ctaText: "Request School Demo",
+          planValue: "Website + App Combo (₹12,999 onwards)",
+          categoryValue: "School / Academy",
+        },
+      };
+
+      let toastTimer = null;
+
+      function showToast(message, isSuccess = true) {
+        const banner = document.getElementById("toast-banner");
+        const msgEl = document.getElementById("toast-message");
+        const iconEl = document.getElementById("toast-icon");
+
+        if (!banner || !msgEl || !iconEl) return;
+
+        msgEl.textContent = message;
+        iconEl.innerHTML = isSuccess
+          ? '<i class="fa-solid fa-check"></i>'
+          : '<i class="fa-solid fa-circle-info"></i>';
+
+        banner.classList.remove("hidden");
+        banner.classList.add("flex");
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          hideToast();
+        }, 3600);
+      }
+
+      function hideToast() {
+        const banner = document.getElementById("toast-banner");
+        if (!banner) return;
+        banner.classList.add("hidden");
+        banner.classList.remove("flex");
+      }
+
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const menuIcon = document.getElementById("menu-icon");
+
+      if (mobileBtn && mobileMenu && menuIcon) {
+        mobileBtn.addEventListener("click", () => {
+          const isOpen = !mobileMenu.classList.contains("hidden");
+          mobileMenu.classList.toggle("hidden", isOpen);
+          mobileBtn.setAttribute("aria-expanded", String(!isOpen));
+          menuIcon.className = isOpen
+            ? "fa-solid fa-bars text-xl"
+            : "fa-solid fa-xmark text-xl";
+        });
+
+        document.querySelectorAll(".mobile-link").forEach((link) => {
+          link.addEventListener("click", () => {
+            mobileMenu.classList.add("hidden");
+            mobileBtn.setAttribute("aria-expanded", "false");
+            menuIcon.className = "fa-solid fa-bars text-xl";
+          });
+        });
+      }
+
+      // Switch live demo preview tab
+      function switchDemo(key) {
+        const preset = DEMO_PRESETS[key];
+        if (!preset) return;
+
+        document.querySelectorAll(".demo-tab").forEach((tab) => {
+          const isSelected = tab.getAttribute("data-demo-tab") === key;
+          if (isSelected) {
+            tab.className =
+              "demo-tab active-tab inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold bg-brandBlue text-white shadow-md transition-all cursor-pointer";
+          } else {
+            tab.className =
+              "demo-tab inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold bg-softSlate text-slate-700 hover:bg-slate-200/70 transition-all cursor-pointer";
+          }
+        });
+
+        const urlText = document.getElementById("demo-url-text");
+        if (urlText) urlText.textContent = preset.url;
+
+        const stage = document.getElementById("demo-stage");
+        if (stage) {
+          stage.innerHTML = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-brandOrange bg-brandOrange/10 px-3.5 py-1 rounded-full mb-3">
+                  ${preset.badge}
+                </span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-brandBlue leading-snug mb-3">
+                  ${preset.headline}
+                </h3>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                  ${preset.subtext}
+                </p>
+                <ul class="space-y-2.5 text-sm font-medium text-slate-700 mb-7">
+                  ${preset.highlights
+                    .map(
+                      (item) => `
+                    <li class="flex items-center gap-2.5">
+                      <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                      <span>${item}</span>
+                    </li>
+                  `,
+                    )
+                    .join("")}
+                </ul>
+                <button
+                  type="button"
+                  onclick="applyDemoToGenerator('${preset.categoryValue}', '${preset.planValue}')"
+                  class="inline-flex items-center gap-2 bg-brandOrange hover:bg-brandOrangeHover text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-orange transition cursor-pointer"
+                >
+                  <i class="fa-brands fa-whatsapp text-lg"></i>
+                  <span>${preset.ctaText}</span>
+                </button>
+              </div>
+
+              <div class="lg:col-span-5">
+                <div class="bg-brandBlue text-white rounded-2xl p-6 shadow-xl border border-slate-800">
+                  <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Sample Highlights</span>
+                    <span class="text-xs font-bold text-brandOrange">5-Day Build</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-3 mb-5">
+                    ${preset.metrics
+                      .map(
+                        (m) => `
+                      <div class="bg-slate-800/85 rounded-xl p-3 text-center border border-slate-700/60">
+                        <p class="text-sm sm:text-base font-extrabold text-white">${m.value}</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">${m.label}</p>
+                      </div>
+                    `,
+                      )
+                      .join("")}
+                  </div>
+                  <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                    <p class="text-xs text-slate-300 mb-1">Recommended Package</p>
+                    <p class="text-sm font-bold text-brandOrange">${preset.planValue}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function selectDemoAndScroll(key) {
+        switchDemo(key);
+        const demosSection = document.getElementById("demos");
+        if (demosSection) {
+          demosSection.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      function applyDemoToGenerator(categoryValue, planValue) {
+        const catSelect = document.getElementById("biz-category");
+        const planSelect = document.getElementById("biz-plan");
+        if (catSelect) catSelect.value = categoryValue;
+        if (planSelect) planSelect.value = planValue;
+        updateLiveMessagePreview();
+
+        const genSection = document.getElementById("demo-generator");
+        if (genSection) {
+          genSection.scrollIntoView({ behavior: "smooth" });
+        }
+        showToast(`Selected ${categoryValue} for your free demo!`);
+      }
+
+      // Select plan from pricing section and scroll to WhatsApp generator
+      function selectPlanAndScroll(planLabel) {
+        const planSelect = document.getElementById("biz-plan");
+        if (planSelect) {
+          const match = Array.from(planSelect.options).find(
+            (opt) => opt.value === planLabel,
+          );
+          if (match) {
+            planSelect.value = planLabel;
+          }
+        }
+        updateLiveMessagePreview();
+
+        const genSection = document.getElementById("demo-generator");
+        if (genSection) {
+          genSection.scrollIntoView({ behavior: "smooth" });
+        }
+        showToast(`Selected ${planLabel}`);
+      }
+
+      function buildWhatsAppMessage() {
+        const name =
+          document.getElementById("biz-name")?.value.trim() || "My Business";
+        const phone =
+          document.getElementById("biz-phone")?.value.trim() || "Not provided";
+        const category =
+          document.getElementById("biz-category")?.value || "Local Business";
+        const plan =
+          document.getElementById("biz-plan")?.value ||
+          "Business Website (₹4,999 onwards)";
+        const city =
+          document.getElementById("biz-city")?.value.trim() ||
+          "Rewari, Haryana";
+
+        return `Namaste CodeSutra Team,\nI would like a *Free Demo* for my business:\n\n• *Name / Business:* ${name}\n• *Category:* ${category}\n• *Location:* ${city}\n• *WhatsApp:* ${phone}\n• *Interested In:* ${plan}`;
+      }
+
+      function updateLiveMessagePreview() {
+        const previewEl = document.getElementById("wa-message-preview");
+        if (previewEl) {
+          previewEl.textContent = buildWhatsAppMessage();
+        }
+      }
+
+      function handleDemoSubmit(event) {
+        event.preventDefault();
+        const text = encodeURIComponent(buildWhatsAppMessage());
+        const waUrl = `https://wa.me/${CODESUTRA_WHATSAPP}?text=${text}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        showToast("Opening WhatsApp with your demo request...");
+      }
+
+      function copyToClipboardFallback(text, successMsg) {
+        try {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.left = "-9999px";
+          document.body.appendChild(textarea);
+          textarea.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(textarea);
+          if (ok) {
+            showToast(successMsg);
+          } else {
+            showToast(
+              "Could not copy automatically. Please copy manually.",
+              false,
+            );
+          }
+        } catch (err) {
+          showToast("Copy action unavailable in this browser.", false);
+        }
+      }
+
+      function copyGeneratedMessage() {
+        copyToClipboardFallback(
+          buildWhatsAppMessage(),
+          "Demo request message copied!",
+        );
+      }
+
+      function copyUpiId() {
+        const upi =
+          document.getElementById("upi-id-value")?.textContent.trim() ||
+          "codesutra.rmj@upi";
+        copyToClipboardFallback(upi, `Copied UPI ID: ${upi}`);
+      }
+
+      function setDepositAmount(amount) {
+        const input = document.getElementById("deposit-custom");
+        if (input) input.value = String(amount);
+
+        document.querySelectorAll(".deposit-preset").forEach((btn) => {
+          const btnVal = Number(btn.textContent.replace(/[^0-9]/g, ""));
+          if (btnVal === amount) {
+            btn.className =
+              "deposit-preset py-3 rounded-xl border-2 border-brandOrange bg-brandOrange/10 font-bold text-sm text-brandBlue transition cursor-pointer";
+          } else {
+            btn.className =
+              "deposit-preset py-3 rounded-xl border-2 border-slate-200 hover:border-brandOrange font-bold text-sm text-brandBlue transition cursor-pointer";
+          }
+        });
+      }
+
+      function confirmDepositOnWhatsApp() {
+        const amount =
+          document.getElementById("deposit-custom")?.value.trim() || "2500";
+        const upi =
+          document.getElementById("upi-id-value")?.textContent.trim() ||
+          "codesutra.rmj@upi";
+        const msg = `Namaste CodeSutra Team,\nI want to proceed with a project deposit of *₹${amount}* via UPI (${upi}). Please share payment & onboarding details.`;
+        const waUrl = `https://wa.me/${CODESUTRA_WHATSAPP}?text=${encodeURIComponent(
+          msg,
+        )}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        showToast(`Opening WhatsApp for ₹${amount} deposit confirmation...`);
+      }
+
+      // Scroll reveal observer
+      function initScrollReveal() {
+        const elements = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window)) {
+          elements.forEach((el) => el.classList.add("is-visible"));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -30px 0px" },
+        );
+
+        elements.forEach((el) => observer.observe(el));
+      }
+
+      // Initialize page
+      window.addEventListener("DOMContentLoaded", () => {
+        switchDemo("coaching");
+        updateLiveMessagePreview();
+        initScrollReveal();
+
+        const yearEl = document.getElementById("current-year");
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+      });
+    </script>
+  </body>
+</html>
