@@ -1363,6 +1363,12 @@
               Tip: After making a UPI payment, share the payment screenshot on
               WhatsApp so we can start your onboarding immediately.
             </p>
+            <div id="upi-qr-panel" class="hidden mt-6 rounded-2xl border border-slate-200 bg-softSlate p-5 text-center">
+              <p class="text-sm font-extrabold text-brandBlue">Scan to pay with any UPI app</p>
+              <div id="upi-qr" class="mx-auto mt-4 inline-flex min-h-[220px] min-w-[220px] items-center justify-center rounded-xl bg-white p-3"></div>
+              <p id="upi-qr-amount" class="mt-3 text-sm font-bold text-brandBlue"></p>
+              <p class="mt-1 text-xs text-slate-500">UPI ID: <span class="font-semibold">vinay.kumar@slc</span></p>
+            </div>
           </div>
 
           <!-- Right: Quick Deposit Calculator / Action Card -->
@@ -1417,6 +1423,14 @@
             </div>
 
             <div class="space-y-3">
+              <button
+                type="button"
+                onclick="generateUpiQr()"
+                class="w-full inline-flex items-center justify-center gap-2 bg-brandBlue hover:bg-slate-800 text-white font-bold text-sm py-4 px-6 rounded-2xl transition cursor-pointer"
+              >
+                <i class="fa-solid fa-qrcode text-lg"></i>
+                <span>Show UPI Payment QR</span>
+              </button>
               <button
                 type="button"
                 onclick="confirmDepositOnWhatsApp()"
@@ -1825,6 +1839,7 @@
     </footer>
 
     <!-- ==================== JAVASCRIPT ==================== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script>
       // Default WhatsApp number for CodeSutra inquiries (replace with active business number when deploying)
       const CODESUTRA_WHATSAPP = "918302109953";
@@ -2187,6 +2202,44 @@
           document.getElementById("upi-id-value")?.textContent.trim() ||
           "vinay.kumar@slc";
         copyToClipboardFallback(upi, `Copied UPI ID: ${upi}`);
+      }
+
+      function generateUpiQr() {
+        const amount = Number(
+          document.getElementById("deposit-custom")?.value || 0,
+        );
+        if (!Number.isFinite(amount) || amount < 500 || amount > 1000000) {
+          showToast("Enter a payment amount between ₹500 and ₹10,00,000.", false);
+          return;
+        }
+        if (!window.QRCode) {
+          showToast("QR code could not load. Please refresh and try again.", false);
+          return;
+        }
+
+        const upi =
+          document.getElementById("upi-id-value")?.textContent.trim() ||
+          "vinay.kumar@slc";
+        const params = new URLSearchParams({
+          pa: upi,
+          pn: "CodeSutra",
+          am: amount.toFixed(2),
+          cu: "INR",
+          tn: "Project booking deposit",
+        });
+        const qr = document.getElementById("upi-qr");
+        qr.replaceChildren();
+        new QRCode(qr, {
+          text: `upi://pay?${params.toString()}`,
+          width: 208,
+          height: 208,
+          colorDark: "#0F172A",
+          colorLight: "#FFFFFF",
+          correctLevel: QRCode.CorrectLevel.M,
+        });
+        document.getElementById("upi-qr-amount").textContent =
+          `Amount: ₹${amount.toLocaleString("en-IN")}`;
+        document.getElementById("upi-qr-panel").classList.remove("hidden");
       }
 
       function setDepositAmount(amount) {
