@@ -24,6 +24,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <style>
       :focus-visible { outline: 3px solid rgba(249, 115, 22, .55); outline-offset: 3px; }
+      .copy-justify { text-align: justify; text-justify: inter-word; }
+      @media (max-width: 639px) { .copy-justify { text-align: left; } }
       @media (prefers-reduced-motion: no-preference) {
         .rise-in { animation: rise-in .65s ease-out both; }
         @keyframes rise-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
@@ -37,14 +39,25 @@
           <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-brandBlue text-lg text-white"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
           <span class="text-xl font-extrabold tracking-tight">App <span class="text-brandOrange">Sutra</span></span>
         </a>
-        <nav class="flex items-center gap-5 sm:gap-8" aria-label="About page navigation">
+        <nav class="hidden items-center gap-5 sm:gap-8 md:flex" aria-label="About page navigation">
           <a href="index.html" class="text-sm font-semibold text-slate-600 transition hover:text-brandOrange">Home</a>
           <a href="#story" class="hidden text-sm font-semibold text-slate-600 transition hover:text-brandOrange sm:inline">Our story</a>
           <a href="#founder" class="text-sm font-semibold text-slate-600 transition hover:text-brandOrange">Founder</a>
           <a href="#team" class="text-sm font-semibold text-slate-600 transition hover:text-brandOrange">Team</a>
           <a href="#team" class="rounded-xl bg-brandOrange px-4 py-2.5 text-sm font-bold text-white transition hover:bg-brandOrangeHover">Meet us</a>
         </nav>
+        <button id="about-menu-toggle" type="button" class="flex h-11 w-11 items-center justify-center rounded-xl text-brandBlue transition hover:bg-slate-100 md:hidden" aria-label="Open navigation menu" aria-controls="about-mobile-menu" aria-expanded="false">
+          <i id="about-menu-icon" class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
+        </button>
       </div>
+      <nav id="about-mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-3 shadow-lg md:hidden" aria-label="Mobile about page navigation">
+        <div class="mx-auto flex max-w-7xl flex-col gap-1">
+          <a href="index.html" class="about-mobile-link rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange">Home</a>
+          <a href="#story" class="about-mobile-link rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange">Our story</a>
+          <a href="#founder" class="about-mobile-link rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange">Founders</a>
+          <a href="#team" class="about-mobile-link rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange">Team</a>
+        </div>
+      </nav>
     </header>
 
     <main id="top">
@@ -66,8 +79,8 @@
             <h2 class="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl">A digital partner for everyday ambition.</h2>
           </div>
           <div class="space-y-5 text-base leading-relaxed text-slate-600 lg:col-span-7">
-            <p>App Sutra works with coaching institutes, shops, gyms, schools, and other local businesses to give their ideas a useful place online.</p>
-            <p>Our approach is straightforward: listen first, make the important information easy to find, and build digital experiences that work well on the phones people already use.</p>
+            <p class="copy-justify">App Sutra works with coaching institutes, shops, gyms, schools, and other local businesses to give their ideas a useful place online.</p>
+            <p class="copy-justify">Our approach is straightforward: listen first, make the important information easy to find, and build digital experiences that work well on the phones people already use.</p>
             <div class="flex items-start gap-3 rounded-2xl border border-slate-200 bg-softSlate p-5 text-sm text-slate-700"><i class="fa-solid fa-location-dot mt-0.5 text-brandOrange" aria-hidden="true"></i><span><strong class="text-brandBlue">Based in Rewari, Haryana.</strong> Working with businesses locally and beyond.</span></div>
           </div>
         </div>
@@ -87,7 +100,7 @@
               <div class="p-7 sm:col-span-3 sm:p-8">
                 <span class="text-xs font-bold uppercase tracking-widest text-brandOrange">Founder</span>
                 <h3 class="mt-3 text-2xl font-extrabold">Vinay Kumar</h3>
-                <p class="mt-4 text-sm leading-relaxed text-slate-600">Vinay is part of the founding team behind App Sutra, building practical websites and apps for local businesses.</p>
+                <p class="copy-justify mt-4 text-sm leading-relaxed text-slate-600">Vinay is part of the founding team behind App Sutra, building practical websites and apps for local businesses.</p>
               </div>
             </article>
             <article class="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft sm:grid-cols-5">
@@ -97,7 +110,7 @@
               <div class="p-7 sm:col-span-3 sm:p-8">
                 <span class="text-xs font-bold uppercase tracking-widest text-brandOrange">Co-founder &amp; CEO</span>
                 <h3 class="mt-3 text-2xl font-extrabold">Vivek Jangid</h3>
-                <p class="mt-4 text-sm leading-relaxed text-slate-600">Vivek leads App Sutra as Co-founder and CEO, helping the team deliver useful digital experiences for businesses.</p>
+                <p class="copy-justify mt-4 text-sm leading-relaxed text-slate-600">Vivek leads App Sutra as Co-founder and CEO, helping the team deliver useful digital experiences for businesses.</p>
               </div>
             </article>
           </div>
@@ -112,9 +125,9 @@
             <p class="mt-4 text-slate-600">Our work brings together the skills needed to plan, design, build, and support a polished digital experience.</p>
           </div>
           <div class="grid gap-6 md:grid-cols-3">
-            <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft"><span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brandBlue text-xl text-white"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span><h3 class="mt-6 text-xl font-bold">Design &amp; experience</h3><p class="mt-3 text-sm leading-relaxed text-slate-600">Shapes clear layouts, useful content, and a consistent visual identity for every screen.</p></article>
-            <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft"><span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brandOrange text-lg font-extrabold text-white" aria-label="Gopal Sharma initials">GS</span><p class="mt-6 text-xs font-bold uppercase tracking-widest text-brandOrange">Full-Stack Developer</p><h3 class="mt-2 text-xl font-bold">Gopal Sharma</h3><p class="mt-3 text-sm leading-relaxed text-slate-600">Builds and connects the front-end and back-end parts of App Sutra projects.</p></article>
-            <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft"><span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brandBlue text-xl text-white"><i class="fa-solid fa-headset" aria-hidden="true"></i></span><h3 class="mt-6 text-xl font-bold">Client success</h3><p class="mt-3 text-sm leading-relaxed text-slate-600">Keeps communication straightforward and helps each client move from idea to launch.</p></article>
+            <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft"><span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brandBlue text-xl text-white"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span><h3 class="mt-6 text-xl font-bold">Design &amp; experience</h3><p class="copy-justify mt-3 text-sm leading-relaxed text-slate-600">Shapes clear layouts, useful content, and a consistent visual identity for every screen.</p></article>
+            <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft"><span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brandOrange text-lg font-extrabold text-white" aria-label="Gopal Sharma initials">GS</span><p class="mt-6 text-xs font-bold uppercase tracking-widest text-brandOrange">Full-Stack Developer</p><h3 class="mt-2 text-xl font-bold">Gopal Sharma</h3><p class="copy-justify mt-3 text-sm leading-relaxed text-slate-600">Builds and connects the front-end and back-end parts of App Sutra projects.</p></article>
+            <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft"><span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brandBlue text-xl text-white"><i class="fa-solid fa-headset" aria-hidden="true"></i></span><h3 class="mt-6 text-xl font-bold">Client success</h3><p class="copy-justify mt-3 text-sm leading-relaxed text-slate-600">Keeps communication straightforward and helps each client move from idea to launch.</p></article>
           </div>
         </div>
       </section>
@@ -130,5 +143,28 @@
         </div>
       </div>
     </footer>
+    <script>
+      const aboutMenuButton = document.getElementById("about-menu-toggle");
+      const aboutMobileMenu = document.getElementById("about-mobile-menu");
+      const aboutMenuIcon = document.getElementById("about-menu-icon");
+
+      aboutMenuButton.addEventListener("click", () => {
+        const opening = aboutMobileMenu.classList.contains("hidden");
+        aboutMobileMenu.classList.toggle("hidden", !opening);
+        aboutMenuButton.setAttribute("aria-expanded", String(opening));
+        aboutMenuButton.setAttribute("aria-label", opening ? "Close navigation menu" : "Open navigation menu");
+        aboutMenuIcon.classList.toggle("fa-bars", !opening);
+        aboutMenuIcon.classList.toggle("fa-xmark", opening);
+      });
+
+      document.querySelectorAll(".about-mobile-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          aboutMobileMenu.classList.add("hidden");
+          aboutMenuButton.setAttribute("aria-expanded", "false");
+          aboutMenuButton.setAttribute("aria-label", "Open navigation menu");
+          aboutMenuIcon.classList.replace("fa-xmark", "fa-bars");
+        });
+      });
+    </script>
   </body>
 </html>
