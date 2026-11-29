@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0F172A" />
+    <link rel="icon" type="image/png" href="logo.png" />
     <meta name="description" content="Meet the founder and team behind App Sutra, building practical websites and apps for local businesses in Rewari and beyond." />
     <title>About App Sutra | Our Founder &amp; Team</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,31 +34,141 @@
     </style>
   </head>
   <body class="bg-white font-sans text-brandBlue antialiased">
-    <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur">
-      <div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a href="#top" class="flex items-center gap-3" aria-label="App Sutra About page">
-          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-brandBlue text-lg text-white"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
-          <span class="text-xl font-extrabold tracking-tight">App <span class="text-brandOrange">Sutra</span></span>
-        </a>
-        <nav class="hidden items-center gap-5 sm:gap-8 md:flex" aria-label="About page navigation">
-          <a href="index.html" class="text-sm font-semibold text-slate-600 transition hover:text-brandOrange">Home</a>
-          <a href="#story" class="hidden text-sm font-semibold text-slate-600 transition hover:text-brandOrange sm:inline">Our story</a>
-          <a href="#founder" class="text-sm font-semibold text-slate-600 transition hover:text-brandOrange">Founder</a>
-          <a href="#team" class="text-sm font-semibold text-slate-600 transition hover:text-brandOrange">Team</a>
-          <a href="#team" class="rounded-xl bg-brandOrange px-4 py-2.5 text-sm font-bold text-white transition hover:bg-brandOrangeHover">Meet us</a>
-        </nav>
-        <button id="about-menu-toggle" type="button" class="flex h-11 w-11 items-center justify-center rounded-xl text-brandBlue transition hover:bg-slate-100 md:hidden" aria-label="Open navigation menu" aria-controls="about-mobile-menu" aria-expanded="false">
-          <i id="about-menu-icon" class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
-        </button>
-      </div>
-      <nav id="about-mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-3 shadow-lg md:hidden" aria-label="Mobile about page navigation">
-        <div class="mx-auto flex max-w-7xl flex-col gap-1">
-          <a href="index.html" class="about-mobile-link rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange">Home</a>
-          <a href="#story" class="about-mobile-link rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange">Our story</a>
-          <a href="#founder" class="about-mobile-link rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange">Founders</a>
-          <a href="#team" class="about-mobile-link rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange">Team</a>
+    <header
+      class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/70 transition-all"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- Brand Logo -->
+          <a href="index.html" class="flex items-center gap-3 group focus:outline-none">
+            <img src="logo.png" alt="App Sutra logo" class="w-11 h-11 rounded-2xl transition-transform duration-300 group-hover:scale-105" />
+            <div class="flex flex-col">
+              <span
+                class="text-2xl font-extrabold tracking-tight text-brandBlue leading-none"
+                >App <span class="text-brandOrange">Sutra</span></span
+              >
+              <span
+                class="text-[10px] font-semibold text-slate-500 tracking-wider uppercase mt-0.5"
+                >Simple Websites. Smart Apps.</span
+              >
+            </div>
+          </a>
+
+          <!-- Desktop Navigation Links -->
+          <nav class="hidden md:flex items-center space-x-7">
+            <a
+              href="index.html#niches"
+              class="text-sm font-semibold text-slate-600 hover:text-brandOrange transition-colors"
+              >Who We Serve</a
+            >
+            <a
+              href="about.html"
+              class="text-sm font-semibold text-slate-600 hover:text-brandOrange transition-colors"
+              >About</a
+            >
+            <a
+              href="index.html#pricing"
+              class="text-sm font-semibold text-slate-600 hover:text-brandOrange transition-colors"
+              >Pricing</a
+            >
+            <a
+              href="index.html#demos"
+              class="text-sm font-semibold text-slate-600 hover:text-brandOrange transition-colors"
+              >Live Demos</a
+            >
+            <a
+              href="index.html#online-payment"
+              class="text-sm font-semibold text-slate-600 hover:text-brandOrange transition-colors"
+              >Pay Online</a
+            >
+            <a
+              href="careers.html"
+              class="text-sm font-semibold text-slate-600 hover:text-brandOrange transition-colors"
+              >Careers</a
+            >
+            <a
+              href="index.html#process"
+              class="text-sm font-semibold text-slate-600 hover:text-brandOrange transition-colors"
+              >Why Us</a
+            >
+          </nav>
+
+          <!-- Desktop CTA Button -->
+          <div class="hidden md:flex items-center gap-3">
+            <a
+              href="index.html#demo-generator"
+              class="inline-flex items-center gap-2 bg-brandOrange hover:bg-brandOrangeHover text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-orange transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Book Free Demo</span>
+            </a>
+          </div>
+
+          <!-- Mobile Hamburger Button -->
+          <div class="md:hidden flex items-center">
+            <button
+              id="mobile-menu-btn"
+              type="button"
+              class="p-3 rounded-xl text-brandBlue hover:bg-slate-100 focus:outline-none"
+              aria-label="Toggle Menu"
+              aria-expanded="false"
+            >
+              <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+            </button>
+          </div>
         </div>
-      </nav>
+      </div>
+
+      <!-- Mobile Menu Drawer -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-xl"
+      >
+        <a
+          href="index.html#niches"
+          class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange"
+          >Who We Serve</a
+        >
+        <a
+          href="about.html"
+          class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange"
+          >About</a
+        >
+        <a
+          href="index.html#pricing"
+          class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange"
+          >Pricing</a
+        >
+        <a
+          href="index.html#demos"
+          class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange"
+          >Live Demos</a
+        >
+        <a
+          href="index.html#online-payment"
+          class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange"
+          >Pay Online</a
+        >
+        <a
+          href="careers.html"
+          class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange"
+          >Careers</a
+        >
+        <a
+          href="index.html#process"
+          class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-softSlate hover:text-brandOrange"
+          >Why Us</a
+        >
+        <div class="pt-2">
+          <a
+            href="index.html#demo-generator"
+            class="mobile-link flex items-center justify-center gap-2 w-full bg-brandOrange hover:bg-brandOrangeHover text-white font-semibold py-3.5 rounded-xl shadow-orange"
+          >
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Book Free Demo</span>
+          </a>
+        </div>
+      </div>
     </header>
 
     <main id="top">
@@ -133,38 +244,152 @@
       </section>
     </main>
 
-    <footer class="border-t border-slate-800 bg-brandBlue py-8 text-white">
-      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 text-sm sm:flex-row sm:px-6 lg:px-8">
-        <span class="font-extrabold">App <span class="text-brandOrange">Sutra</span></span>
-        <span class="text-slate-400">Rewari, Haryana</span>
-        <div class="flex gap-5">
-          <a href="index.html" class="font-semibold text-slate-300 transition hover:text-brandOrange">Home</a>
-          <a href="#top" class="font-semibold text-slate-300 transition hover:text-brandOrange">Back to top <i class="fa-solid fa-arrow-up ml-1" aria-hidden="true"></i></a>
+    <footer
+      class="bg-brandBlue text-white pt-16 pb-10 border-t border-slate-800"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-800"
+        >
+          <!-- Brand Column -->
+          <div class="md:col-span-5">
+            <a href="index.html" class="inline-flex items-center gap-3 mb-4">
+              <img src="logo.png" alt="App Sutra logo" class="w-10 h-10 rounded-xl" />
+              <div>
+                <span class="text-xl font-extrabold tracking-tight text-white"
+                  >App <span class="text-brandOrange">Sutra</span></span
+                >
+                <p class="text-[11px] text-slate-400">
+                  Simple Websites. Smart Apps.
+                </p>
+              </div>
+            </a>
+            <p class="text-sm text-slate-300 max-w-md leading-relaxed">
+              Helping Coaching Institutes, Retail Shops, Gyms, and Schools in
+              Rewari, Haryana grow with clean, fast websites and mobile apps.
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="md:col-span-3">
+            <h4
+              class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4"
+            >
+              Quick Navigation
+            </h4>
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li>
+                <a href="index.html#niches" class="hover:text-brandOrange transition"
+                  >Who We Serve</a
+                >
+              </li>
+              <li>
+                <a href="index.html#pricing" class="hover:text-brandOrange transition"
+                  >Transparent Pricing</a
+                >
+              </li>
+              <li>
+                <a href="index.html#demos" class="hover:text-brandOrange transition"
+                  >Live Demos</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#online-payment"
+                  class="hover:text-brandOrange transition"
+                  >Pay Online</a
+                >
+              </li>
+              <li>
+                <a href="careers.html" class="hover:text-brandOrange transition"
+                  >Careers</a
+                >
+              </li>
+              <li>
+                <a href="about.html" class="hover:text-brandOrange transition"
+                  >About App Sutra</a
+                >
+              </li>
+              <li>
+                <a href="privacy-policy.html" class="hover:text-brandOrange transition">Privacy Policy</a>
+              </li>
+              <li>
+                <a href="terms.html" class="hover:text-brandOrange transition">Terms of Service</a>
+              </li>
+              <li>
+                <a href="refund-policy.html" class="hover:text-brandOrange transition">Refund Policy</a>
+              </li>
+              <li>
+                <a
+                  href="index.html#demo-generator"
+                  class="hover:text-brandOrange transition"
+                  >Book Free Demo</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact & Location -->
+          <div class="md:col-span-4">
+            <h4
+              class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4"
+            >
+              Location &amp; Direct Connect
+            </h4>
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-location-dot text-brandOrange mt-1"></i>
+                <span>Rewari, Haryana, India</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-brands fa-whatsapp text-brandOrange text-base"></i>
+                <a
+                  href="index.html#demo-generator"
+                  class="hover:text-brandOrange transition font-medium"
+                >
+                  Instant WhatsApp Demo Desk
+                </a>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bolt text-brandOrange"></i>
+                <span>Standard Delivery: 5 Business Days</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Attribution Bar -->
+        <div
+          class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400"
+        >
+          <p>
+            © <span id="current-year">2026</span>
+            <strong class="text-white font-semibold">App Sutra</strong>. Crafted
+            by
+            <strong class="text-brandOrange font-semibold">Vinay Kumar</strong>.
+          </p>
+          <p>Rewari, Haryana • All Rights Reserved</p>
         </div>
       </div>
     </footer>
-    <script>
-      const aboutMenuButton = document.getElementById("about-menu-toggle");
-      const aboutMobileMenu = document.getElementById("about-mobile-menu");
-      const aboutMenuIcon = document.getElementById("about-menu-icon");
-
-      aboutMenuButton.addEventListener("click", () => {
-        const opening = aboutMobileMenu.classList.contains("hidden");
-        aboutMobileMenu.classList.toggle("hidden", !opening);
-        aboutMenuButton.setAttribute("aria-expanded", String(opening));
-        aboutMenuButton.setAttribute("aria-label", opening ? "Close navigation menu" : "Open navigation menu");
-        aboutMenuIcon.classList.toggle("fa-bars", !opening);
-        aboutMenuIcon.classList.toggle("fa-xmark", opening);
+        <script>
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const menuIcon = document.getElementById("menu-icon");
+      mobileBtn?.addEventListener("click", () => {
+        const opening = mobileMenu.classList.contains("hidden");
+        mobileMenu.classList.toggle("hidden", !opening);
+        mobileBtn.setAttribute("aria-expanded", String(opening));
+        menuIcon.classList.toggle("fa-bars", !opening);
+        menuIcon.classList.toggle("fa-xmark", opening);
       });
-
-      document.querySelectorAll(".about-mobile-link").forEach((link) => {
-        link.addEventListener("click", () => {
-          aboutMobileMenu.classList.add("hidden");
-          aboutMenuButton.setAttribute("aria-expanded", "false");
-          aboutMenuButton.setAttribute("aria-label", "Open navigation menu");
-          aboutMenuIcon.classList.replace("fa-xmark", "fa-bars");
-        });
-      });
+      document.querySelectorAll(".mobile-link").forEach((link) => link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        mobileBtn.setAttribute("aria-expanded", "false");
+        menuIcon.classList.replace("fa-xmark", "fa-bars");
+      }));
+      const year = document.getElementById("current-year");
+      if (year) year.textContent = String(new Date().getFullYear());
     </script>
   </body>
 </html>
