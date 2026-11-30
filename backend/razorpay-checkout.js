@@ -142,7 +142,13 @@
       redirect: false,
       config: {
         display: {
-          hide: [{ method: "upi" }],
+          blocks: {
+            upi: {
+              name: "Pay using UPI",
+              instruments: [{ method: "upi" }],
+            },
+          },
+          sequence: ["block.upi"],
           preferences: { show_default_blocks: true },
         },
       },
