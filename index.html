@@ -375,7 +375,7 @@
             >
               <div class="bg-white/80 rounded-2xl p-3 border border-slate-100">
                 <p class="text-xl sm:text-2xl font-extrabold text-brandBlue">
-                  ₹4,999
+                  ₹1,500
                 </p>
                 <p class="text-xs text-slate-500 font-medium">
                   Websites Starting
@@ -743,7 +743,30 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+          <!-- Starter Static Website -->
+          <div class="reveal bg-white rounded-3xl p-7 border border-brandOrange/30 shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-bold text-brandOrange bg-brandOrange/10 px-3.5 py-1.5 rounded-full">Budget Friendly</span>
+                <i class="fa-solid fa-file-code text-2xl text-brandOrange" aria-hidden="true"></i>
+              </div>
+              <h3 class="text-2xl font-extrabold text-brandBlue">Starter Static Website</h3>
+              <p class="text-sm text-slate-500 mt-1">A simple, professional online presence for a small business or personal project.</p>
+              <div class="my-6 pb-6 border-b border-slate-100">
+                <span class="text-3xl font-extrabold text-brandBlue">₹1,500–₹2,000</span>
+                <p class="mt-1 text-xs font-semibold text-slate-500">One-time project price, based on the agreed scope</p>
+              </div>
+              <ul class="space-y-3.5 text-sm text-slate-700 font-medium mb-8">
+                <li class="flex items-start gap-3"><i class="fa-solid fa-check text-emerald-500 mt-1"></i><span>Single-page, mobile-friendly design</span></li>
+                <li class="flex items-start gap-3"><i class="fa-solid fa-check text-emerald-500 mt-1"></i><span>Your business details, services, and contact information</span></li>
+                <li class="flex items-start gap-3"><i class="fa-solid fa-check text-emerald-500 mt-1"></i><span>WhatsApp contact button and social links</span></li>
+                <li class="flex items-start gap-3"><i class="fa-solid fa-check text-emerald-500 mt-1"></i><span>Static site; no login, database, or admin panel</span></li>
+                <li class="flex items-start gap-3"><i class="fa-solid fa-circle-info text-slate-400 mt-1"></i><span>Domain and hosting charges, if needed, are separate</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectPlanAndScroll('Starter Static Website (₹1,500–₹2,000)')" class="w-full py-4 px-5 rounded-2xl bg-brandOrange hover:bg-brandOrangeHover text-white font-bold text-sm transition-all cursor-pointer">Choose Starter Website →</button>
+          </div>
           <!-- Card 1: Business Website -->
           <div
             class="reveal bg-white rounded-3xl p-8 border border-slate-200/90 shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col justify-between"
@@ -1144,6 +1167,7 @@
                     onchange="updateLiveMessagePreview()"
                     class="w-full bg-slate-800/90 border border-slate-700 focus:border-brandOrange text-white rounded-xl px-4 py-3.5 text-sm font-medium transition"
                   >
+                    <option value="Starter Static Website (₹1,500–₹2,000)">Starter Static Website (₹1,500–₹2,000)</option>
                     <option value="Business Website (₹4,999 onwards)">
                       Business Website (₹4,999 onwards)
                     </option>
@@ -2087,5 +2111,6 @@
         }
       });
     </script>
+      <script src="faq-chatbot.js" defer></script>
   </body>
 </html>
