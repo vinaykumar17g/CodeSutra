@@ -27,9 +27,15 @@ function corsError(request) {
   const origin = request.headers.get("origin");
   if (!origin) return null;
   const requestOrigin = new URL(request.url).origin;
-  const allowed = (process.env.FRONTEND_ORIGINS || "http://localhost:5500,http://127.0.0.1:5500,http://localhost:5501,http://127.0.0.1:5501")
-    .split(",").map((item) => item.trim()).filter(Boolean);
-  if (origin === requestOrigin || allowed.includes(origin) || (origin === "null" && process.env.NODE_ENV !== "production")) return null;
+  const allowed = new Set([
+    "https://appsutra-pi.vercel.app",
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
+    "http://localhost:5501",
+    "http://127.0.0.1:5501",
+    ...(process.env.FRONTEND_ORIGINS || "").split(",").map((item) => item.trim().replace(/\/$/, "")).filter(Boolean),
+  ]);
+  if (origin === requestOrigin || allowed.has(origin) || (origin === "null" && process.env.NODE_ENV !== "production")) return null;
   return response(request, 403, { error: "Origin not allowed." });
 }
 

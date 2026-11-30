@@ -40,13 +40,17 @@ if (production && !configuredDataDir) {
     "Set APP_SUTRA_DATA_DIR to a persistent directory outside the website root in production.",
   );
 }
-const allowedOrigins = (
-  process.env.FRONTEND_ORIGINS ||
-  "http://localhost:5500,http://127.0.0.1:5500,http://localhost:5501,http://127.0.0.1:5501,https://appsutra-pi.vercel.app/"
-)
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+const allowedOrigins = new Set([
+  "https://appsutra-pi.vercel.app",
+  "http://localhost:5500",
+  "http://127.0.0.1:5500",
+  "http://localhost:5501",
+  "http://127.0.0.1:5501",
+  ...(process.env.FRONTEND_ORIGINS || "")
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/$/, ""))
+    .filter(Boolean),
+]);
 const localDataRoot =
   process.env.LOCALAPPDATA || process.env.APPDATA || os.tmpdir();
 const storageDirectory = configuredDataDir
@@ -187,7 +191,7 @@ async function handle(request, response) {
   const origin = request.headers.origin;
   if (
     origin &&
-    !allowedOrigins.includes(origin) &&
+    !allowedOrigins.has(origin) &&
     !(origin === "null" && !production)
   ) {
     return sendJson(response, 403, { error: "Origin not allowed." });

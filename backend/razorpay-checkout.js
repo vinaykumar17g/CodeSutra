@@ -20,13 +20,18 @@
   }
 
   async function apiRequest(path, payload, extraHeaders = {}) {
-    const response = await fetch(`${apiBase}${path}`, {
-      method: payload ? "POST" : "GET",
-      headers: { ...(payload ? { "Content-Type": "application/json" } : {}), ...extraHeaders },
-      body: payload ? JSON.stringify(payload) : undefined,
-      mode: "cors",
-      credentials: "omit",
-    });
+    let response;
+    try {
+      response = await fetch(`${apiBase}${path}`, {
+        method: payload ? "POST" : "GET",
+        headers: { ...(payload ? { "Content-Type": "application/json" } : {}), ...extraHeaders },
+        body: payload ? JSON.stringify(payload) : undefined,
+        mode: "cors",
+        credentials: "omit",
+      });
+    } catch {
+      throw new Error(`Could not reach the payment backend at ${apiBase}. Check its Vercel deployment and allow ${window.location.origin} in FRONTEND_ORIGINS.`);
+    }
     const data = await response.json().catch(() => ({}));
     if (!response.ok && response.status !== 202) throw new Error(data.error || `Payment API returned HTTP ${response.status}.`);
     return data;
