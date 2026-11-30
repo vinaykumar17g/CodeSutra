@@ -25,4 +25,10 @@ Payment records are written outside the website folder so Live Server and simila
 
 Deploy this API to a publicly reachable HTTPS Node host. Set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `NODE_ENV=production`, `PORT`, and `FRONTEND_ORIGINS` to the production frontend's exact origin. In the Razorpay Dashboard, configure the webhook URL as `https://YOUR-API-HOST/api/razorpay/webhook`, use the same webhook secret, and subscribe to `payment.captured` and `order.paid`. If the frontend and API use different domains, define `window.APP_SUTRA_API_BASE = "https://YOUR-API-HOST"` before `backend/razorpay-checkout.js` loads.
 
-Keep Test Mode keys for testing. Switch to Live Mode only after completing Razorpay account activation/KYC and replacing all credentials with Live Mode keys and a new webhook secret. The existing UPI QR remains available as a fallback payment option.
+Keep Test Mode keys for testing. Switch to Live Mode only after completing Razorpay account activation/KYC and replacing all credentials with Live Mode keys and a new webhook secret. The existing UPI QR remains available as a fallback payment option.## Vercel deployment
+
+The `api/` folder contains Vercel Web Handler functions for the payment endpoints. If your Vercel project Root Directory is the repository root, use the root `api/` folder. If its Root Directory is `backend`, use `backend/api/`. Both layouts are included so either setting can expose `/api/...` on the same backend domain.
+
+In the Vercel project settings, add `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and `RAZORPAY_WEBHOOK_SECRET` for the Test environment, then redeploy. Test keys should use the `rzp_test_` prefix. The API is stateless across Vercel function invocations: each order returns a server-signed proof, and verification/status endpoints fetch order/payment details directly from Razorpay. This avoids relying on Vercel's temporary filesystem.
+
+After redeploy, check `https://YOUR-VERCEL-DOMAIN/api/health` and `https://YOUR-VERCEL-DOMAIN/api/razorpay/config`. The first should report `gatewayConfigured: true`; the second should return the public key ID. Do not share the key secret or add it to frontend code.

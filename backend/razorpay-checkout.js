@@ -4,11 +4,7 @@
   if (!button || !amountInput) return;
 
   const status = document.getElementById("razorpay-payment-status");
-  const apiBase = window.APP_SUTRA_API_BASE || (
-    window.location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(window.location.hostname)
-      ? "http://localhost:4255"
-      : window.location.origin
-  );
+  const apiBase = window.APP_SUTRA_API_BASE || "https://code-sutra-ivory.vercel.app";
   let configPromise;
   let readyOrder = null;
   let prepareTimer = null;
@@ -23,16 +19,16 @@
     status.classList.toggle("text-slate-600", !isError);
   }
 
-  async function apiRequest(path, payload) {
+  async function apiRequest(path, payload, extraHeaders = {}) {
     const response = await fetch(`${apiBase}${path}`, {
       method: payload ? "POST" : "GET",
-      headers: payload ? { "Content-Type": "application/json" } : undefined,
+      headers: { ...(payload ? { "Content-Type": "application/json" } : {}), ...extraHeaders },
       body: payload ? JSON.stringify(payload) : undefined,
       mode: "cors",
       credentials: "omit",
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok && response.status !== 202) throw new Error(data.error || "Payment service is unavailable.");
+    if (!response.ok && response.status !== 202) throw new Error(data.error || `Payment API returned HTTP ${response.status}.`);
     return data;
   }
 
@@ -64,7 +60,10 @@
       readyOrder = { amount, order, config };
       setStatus("Checkout is ready. Tap the button to continue to Razorpay.");
     } catch (error) {
-      if (version === requestVersion) setStatus(`${error.message} You can still use the UPI QR below.`, true);
+      if (version === requestVersion) {
+        configPromise = null;
+        setStatus(`${error.message} You can still use the UPI QR below.`, true);
+      }
     } finally {
       if (version === requestVersion) {
         preparing = false;
@@ -93,6 +92,22 @@
     prepareOrder();
   }
 
+  window.checkRazorpayBackend = async function checkRazorpayBackend() {
+    setStatus("Checking Vercel payment API…");
+    try {
+      const result = await apiRequest("/api/health");
+      if (result.ok && result.gatewayConfigured) {
+        setStatus("Backend online • Razorpay keys are configured.");
+      } else if (result.ok) {
+        setStatus("Backend online • Razorpay keys are missing in Vercel settings.", true);
+      } else {
+        setStatus("Backend responded, but health check failed.", true);
+      }
+    } catch (error) {
+      setStatus(`${error.message} Check that Vercel has deployed /api/health and allows this localhost origin.`, true);
+    }
+  };
+
   window.startRazorpayCheckout = function startRazorpayCheckout() {
     const amount = currentAmount();
     if (!Number.isFinite(amount) || amount < 500 || amount > 1_000_000) {
@@ -111,7 +126,7 @@
     }
 
     const { order, config } = readyOrder;
-    try { sessionStorage.setItem(pendingOrderKey, JSON.stringify({ orderId: order.orderId, createdAt: Date.now() })); } catch {}
+    try { sessionStorage.setItem(pendingOrderKey, JSON.stringify({ orderId: order.orderId, orderProof: order.orderProof, proofExpiresAt: order.proofExpiresAt, createdAt: Date.now() })); } catch {}
     const checkout = new window.Razorpay({
       key: config.keyId,
       amount: order.amount,
@@ -138,7 +153,7 @@
         setStatus("Verifying payment securely…");
         readyOrder = null;
         try {
-          const result = await apiRequest("/api/razorpay/verify", paymentResponse);
+          const result = await apiRequest("/api/razorpay/verify", { ...paymentResponse, orderProof: order.orderProof, proofExpiresAt: order.proofExpiresAt });
           setStatus(result.message);
           if (result.paid) { try { sessionStorage.removeItem(pendingOrderKey); } catch {} }
           if (typeof window.showToast === "function") window.showToast(result.message, result.paid);
@@ -166,7 +181,7 @@
     setStatus("Checking the status of your recent payment…");
     for (let attempt = 0; attempt < 3; attempt += 1) {
       try {
-        const result = await apiRequest(`/api/razorpay/orders/${encodeURIComponent(pending.orderId)}/status`);
+        const result = await apiRequest(`/api/razorpay/orders/${encodeURIComponent(pending.orderId)}/status`, undefined, { "X-App-Sutra-Order-Proof": pending.orderProof || "", "X-App-Sutra-Proof-Expires": String(pending.proofExpiresAt || "") });
         if (result.paid) {
           try { sessionStorage.removeItem(pendingOrderKey); } catch {}
           setStatus(result.message);
