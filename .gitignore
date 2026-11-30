@@ -1,0 +1,5 @@
+
+backend/.env
+backend/data/payment-records.json
+backend/data/*.tmp
+backend/node_modules/

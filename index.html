@@ -1271,7 +1271,7 @@
           </h2>
           <p class="text-slate-600 text-base sm:text-lg">
             Happy with your free demo? Lock in your slot with a token deposit or
-            full milestone payment via UPI.
+            full milestone payment via UPI or Razorpay checkout.
           </p>
         </div>
 
@@ -1361,8 +1361,7 @@
             </div>
 
             <p class="text-xs text-slate-500 mt-6">
-              Tip: After making a UPI payment, share the payment screenshot on
-              WhatsApp so we can start your onboarding immediately.
+              For UPI payments, share the receipt on WhatsApp. Razorpay payments are verified by the server.
             </p>
             <div id="upi-qr-panel" class="hidden mt-6 rounded-2xl border border-slate-200 bg-softSlate p-5 text-center">
               <p class="text-sm font-extrabold text-brandBlue">Scan to pay with any UPI app</p>
@@ -1425,6 +1424,16 @@
 
             <div class="space-y-3">
               <button
+                id="razorpay-pay-button"
+                type="button"
+                onclick="startRazorpayCheckout()"
+                class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-4 px-6 rounded-2xl transition cursor-pointer"
+              >
+                <i class="fa-solid fa-lock text-lg" aria-hidden="true"></i>
+                <span>Pay Securely with Razorpay</span>
+              </button>
+              <p id="razorpay-payment-status" class="text-xs text-center text-slate-600" role="status" aria-live="polite"></p>
+              <button
                 type="button"
                 onclick="generateUpiQr()"
                 class="w-full inline-flex items-center justify-center gap-2 bg-brandBlue hover:bg-slate-800 text-white font-bold text-sm py-4 px-6 rounded-2xl transition cursor-pointer"
@@ -1441,8 +1450,7 @@
                 <span>Confirm Payment via WhatsApp</span>
               </button>
               <p class="text-[11px] text-center text-slate-500">
-                No payment gateway surcharge • Direct confirmation with
-                App Sutra
+                Secure checkout • UPI remains available as a fallback
               </p>
             </div>
           </div>
@@ -1670,6 +1678,7 @@
     </footer>
 
     <!-- ==================== JAVASCRIPT ==================== -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script>
       // Default WhatsApp number for App Sutra inquiries (replace with active business number when deploying)
@@ -2112,5 +2121,6 @@
       });
     </script>
       <script src="faq-chatbot.js" defer></script>
+    <script src="backend/razorpay-checkout.js" defer></script>
   </body>
 </html>
