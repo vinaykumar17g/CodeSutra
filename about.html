@@ -1,35 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0F172A" />
     <link rel="icon" type="image/png" href="logo.png" />
-    <meta name="description" content="Meet the founder and team behind App Sutra, building practical websites and apps for local businesses in Rewari and beyond." />
+    <meta
+      name="description"
+      content="Meet the founder and team behind App Sutra, building practical websites and apps for local businesses in Rewari and beyond."
+    />
     <title>About App Sutra | Our Founder &amp; Team</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
             fontFamily: { sans: ["Poppins", "sans-serif"] },
-            colors: { brandBlue: "#0F172A", brandOrange: "#F97316", brandOrangeHover: "#EA580C", softSlate: "#F8FAFC" },
-            boxShadow: { soft: "0 10px 40px -10px rgba(15, 23, 42, 0.08)" }
-          }
-        }
+            colors: {
+              brandBlue: "#0F172A",
+              brandOrange: "#F97316",
+              brandOrangeHover: "#EA580C",
+              softSlate: "#F8FAFC",
+            },
+            boxShadow: { soft: "0 10px 40px -10px rgba(15, 23, 42, 0.08)" },
+          },
+        },
       };
     </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
     <style>
-      :focus-visible { outline: 3px solid rgba(249, 115, 22, .55); outline-offset: 3px; }
-      .copy-justify { text-align: justify; text-justify: inter-word; }
-      @media (max-width: 639px) { .copy-justify { text-align: left; } }
+      :focus-visible {
+        outline: 3px solid rgba(249, 115, 22, 0.55);
+        outline-offset: 3px;
+      }
+      .copy-justify {
+        text-align: justify;
+        text-justify: inter-word;
+      }
+      @media (max-width: 639px) {
+        .copy-justify {
+          text-align: left;
+        }
+      }
       @media (prefers-reduced-motion: no-preference) {
-        .rise-in { animation: rise-in .65s ease-out both; }
-        @keyframes rise-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        .rise-in {
+          animation: rise-in 0.65s ease-out both;
+        }
+        @keyframes rise-in {
+          from {
+            opacity: 0;
+            transform: translateY(12px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
       }
     </style>
   </head>
@@ -40,8 +75,15 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
           <!-- Brand Logo -->
-          <a href="index.html" class="flex items-center gap-3 group focus:outline-none">
-            <img src="logo.png" alt="App Sutra logo" class="w-11 h-11 rounded-2xl transition-transform duration-300 group-hover:scale-105" />
+          <a
+            href="index.html"
+            class="flex items-center gap-3 group focus:outline-none"
+          >
+            <img
+              src="logo.png"
+              alt="App Sutra logo"
+              class="w-11 h-11 rounded-2xl transition-transform duration-300 group-hover:scale-105"
+            />
             <div class="flex flex-col">
               <span
                 class="text-2xl font-extrabold tracking-tight text-brandBlue leading-none"
@@ -172,27 +214,81 @@
     </header>
 
     <main id="top">
-      <section class="relative isolate overflow-hidden bg-brandBlue py-20 text-white sm:py-28">
-        <div class="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-brandOrange/20 blur-3xl"></div>
-        <div class="absolute -bottom-36 left-1/4 -z-10 h-80 w-80 rounded-full bg-blue-500/15 blur-3xl"></div>
+      <section
+        class="relative isolate overflow-hidden bg-brandBlue py-20 text-white sm:py-28"
+      >
+        <div
+          class="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-brandOrange/20 blur-3xl"
+        ></div>
+        <div
+          class="absolute -bottom-36 left-1/4 -z-10 h-80 w-80 rounded-full bg-blue-500/15 blur-3xl"
+        ></div>
         <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          <span class="rise-in inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-orange-300"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> About App Sutra</span>
-          <h1 class="rise-in mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">Good technology should feel <span class="text-brandOrange">simple.</span></h1>
-          <p class="rise-in mx-auto mt-6 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">We bring thoughtful design and practical software to the businesses that keep our communities moving.</p>
-          <a href="#story" class="mt-9 inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:border-brandOrange hover:text-orange-300">Our story <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+          <span
+            class="rise-in inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-orange-300"
+            ><i class="fa-solid fa-sparkles" aria-hidden="true"></i> About App
+            Sutra</span
+          >
+          <h1
+            class="rise-in mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl"
+          >
+            Good technology should feel
+            <span class="text-brandOrange">simple.</span>
+          </h1>
+          <p
+            class="rise-in mx-auto mt-6 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg"
+          >
+            We bring thoughtful design and practical software to the businesses
+            that keep our communities moving.
+          </p>
+          <a
+            href="#story"
+            class="mt-9 inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:border-brandOrange hover:text-orange-300"
+            >Our story <i class="fa-solid fa-arrow-down" aria-hidden="true"></i
+          ></a>
         </div>
       </section>
 
       <section id="story" class="scroll-mt-24 py-20 sm:py-24">
-        <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div
+          class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8"
+        >
           <div class="lg:col-span-5">
-            <span class="rounded-full bg-brandOrange/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brandOrange">Our story</span>
-            <h2 class="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl">A digital partner for everyday ambition.</h2>
+            <span
+              class="rounded-full bg-brandOrange/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brandOrange"
+              >Our story</span
+            >
+            <h2 class="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl">
+              A digital partner for everyday ambition.
+            </h2>
           </div>
-          <div class="space-y-5 text-base leading-relaxed text-slate-600 lg:col-span-7">
-            <p class="copy-justify">App Sutra works with coaching institutes, shops, gyms, schools, and other local businesses to give their ideas a useful place online.</p>
-            <p class="copy-justify">Our approach is straightforward: listen first, make the important information easy to find, and build digital experiences that work well on the phones people already use.</p>
-            <div class="flex items-start gap-3 rounded-2xl border border-slate-200 bg-softSlate p-5 text-sm text-slate-700"><i class="fa-solid fa-location-dot mt-0.5 text-brandOrange" aria-hidden="true"></i><span><strong class="text-brandBlue">Based in Rewari, Haryana.</strong> Working with businesses locally and beyond.</span></div>
+          <div
+            class="space-y-5 text-base leading-relaxed text-slate-600 lg:col-span-7"
+          >
+            <p class="copy-justify">
+              App Sutra works with coaching institutes, shops, gyms, schools,
+              and other local businesses to give their ideas a useful place
+              online.
+            </p>
+            <p class="copy-justify">
+              Our approach is straightforward: listen first, make the important
+              information easy to find, and build digital experiences that work
+              well on the phones people already use.
+            </p>
+            <div
+              class="flex items-start gap-3 rounded-2xl border border-slate-200 bg-softSlate p-5 text-sm text-slate-700"
+            >
+              <i
+                class="fa-solid fa-location-dot mt-0.5 text-brandOrange"
+                aria-hidden="true"
+              ></i
+              ><span
+                ><strong class="text-brandBlue"
+                  >Based in Rewari, Haryana.</strong
+                >
+                Working with businesses locally and beyond.</span
+              >
+            </div>
           </div>
         </div>
       </section>
@@ -200,28 +296,66 @@
       <section id="founder" class="scroll-mt-24 bg-softSlate py-20 sm:py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div class="mb-12 text-center">
-            <span class="rounded-full bg-brandOrange/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brandOrange">Leadership</span>
-            <h2 class="mt-5 text-3xl font-extrabold sm:text-4xl">Meet our founders</h2>
+            <span
+              class="rounded-full bg-brandOrange/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brandOrange"
+              >Leadership</span
+            >
+            <h2 class="mt-5 text-3xl font-extrabold sm:text-4xl">
+              Meet our founders
+            </h2>
           </div>
           <div class="grid gap-6 lg:grid-cols-2">
-            <article class="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft sm:grid-cols-5">
-              <div class="relative min-h-64 overflow-hidden bg-slate-200 sm:col-span-2">
-                <img src="founder-vinay-kumar.jpg" alt="Vinay Kumar, Founder of App Sutra" class="absolute inset-0 h-full w-full object-cover object-center" />
+            <article
+              class="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft sm:grid-cols-5"
+            >
+              <div
+                class="relative min-h-64 overflow-hidden bg-slate-200 sm:col-span-2"
+              >
+                <img
+                  src="founder-vinay-kumar.jpg"
+                  alt="Er. Vinay Kumar, Founder of App Sutra"
+                  class="absolute inset-0 h-full w-full object-cover object-center"
+                />
               </div>
               <div class="p-7 sm:col-span-3 sm:p-8">
-                <span class="text-xs font-bold uppercase tracking-widest text-brandOrange">Founder</span>
-                <h3 class="mt-3 text-2xl font-extrabold">Vinay Kumar</h3>
-                <p class="copy-justify mt-4 text-sm leading-relaxed text-slate-600">Vinay is part of the founding team behind App Sutra, building practical websites and apps for local businesses.</p>
+                <span
+                  class="text-xs font-bold uppercase tracking-widest text-brandOrange"
+                  >Founder</span
+                >
+                <h3 class="mt-3 text-2xl font-extrabold">Er. Vinay Kumar</h3>
+                <p
+                  class="copy-justify mt-4 text-sm leading-relaxed text-slate-600"
+                >
+                  Vinay is part of the founding team behind App Sutra, building
+                  practical websites and apps for local businesses.
+                </p>
               </div>
             </article>
-            <article class="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft sm:grid-cols-5">
-              <div class="flex min-h-64 items-center justify-center bg-gradient-to-br from-brandBlue to-slate-800 p-8 sm:col-span-2">
-                <div class="flex h-36 w-36 items-center justify-center rounded-full border-4 border-white/10 bg-brandOrange text-4xl font-extrabold text-white shadow-2xl" aria-label="Vivek Jangid initials">VJ</div>
+            <article
+              class="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft sm:grid-cols-5"
+            >
+              <div
+                class="flex min-h-64 items-center justify-center bg-gradient-to-br from-brandBlue to-slate-800 p-8 sm:col-span-2"
+              >
+                <div
+                  class="flex h-36 w-36 items-center justify-center rounded-full border-4 border-white/10 bg-brandOrange text-4xl font-extrabold text-white shadow-2xl"
+                  aria-label="Er. Vivek Jangid initials"
+                >
+                  VJ
+                </div>
               </div>
               <div class="p-7 sm:col-span-3 sm:p-8">
-                <span class="text-xs font-bold uppercase tracking-widest text-brandOrange">Co-founder &amp; CEO</span>
-                <h3 class="mt-3 text-2xl font-extrabold">Vivek Jangid</h3>
-                <p class="copy-justify mt-4 text-sm leading-relaxed text-slate-600">Vivek leads App Sutra as Co-founder and CEO, helping the team deliver useful digital experiences for businesses.</p>
+                <span
+                  class="text-xs font-bold uppercase tracking-widest text-brandOrange"
+                  >Co-founder &amp; CEO</span
+                >
+                <h3 class="mt-3 text-2xl font-extrabold">Er. Vivek Jangid</h3>
+                <p
+                  class="copy-justify mt-4 text-sm leading-relaxed text-slate-600"
+                >
+                  Vivek leads App Sutra as Co-founder and CEO, helping the
+                  team deliver useful digital experiences for businesses.
+                </p>
               </div>
             </article>
           </div>
@@ -231,14 +365,70 @@
       <section id="team" class="scroll-mt-24 py-20 sm:py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div class="mx-auto mb-12 max-w-2xl text-center">
-            <span class="rounded-full bg-brandOrange/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brandOrange">The people behind the work</span>
-            <h2 class="mt-5 text-3xl font-extrabold sm:text-4xl">A team built around your project.</h2>
-            <p class="mt-4 text-slate-600">Our work brings together the skills needed to plan, design, build, and support a polished digital experience.</p>
+            <span
+              class="rounded-full bg-brandOrange/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brandOrange"
+              >The people behind the work</span
+            >
+            <h2 class="mt-5 text-3xl font-extrabold sm:text-4xl">
+              A team built around your project.
+            </h2>
+            <p class="mt-4 text-slate-600">
+              Our work brings together the skills needed to plan, design, build,
+              and support a polished digital experience.
+            </p>
           </div>
           <div class="grid gap-6 md:grid-cols-3">
-            <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft"><span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brandBlue text-xl text-white"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span><h3 class="mt-6 text-xl font-bold">Design &amp; experience</h3><p class="copy-justify mt-3 text-sm leading-relaxed text-slate-600">Shapes clear layouts, useful content, and a consistent visual identity for every screen.</p></article>
-            <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft"><span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brandOrange text-lg font-extrabold text-white" aria-label="Gopal Sharma initials">GS</span><p class="mt-6 text-xs font-bold uppercase tracking-widest text-brandOrange">Full-Stack Developer</p><h3 class="mt-2 text-xl font-bold">Gopal Sharma</h3><p class="copy-justify mt-3 text-sm leading-relaxed text-slate-600">Builds and connects the front-end and back-end parts of App Sutra projects.</p></article>
-            <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft"><span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brandBlue text-xl text-white"><i class="fa-solid fa-headset" aria-hidden="true"></i></span><h3 class="mt-6 text-xl font-bold">Client success</h3><p class="copy-justify mt-3 text-sm leading-relaxed text-slate-600">Keeps communication straightforward and helps each client move from idea to launch.</p></article>
+            <article
+              class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft"
+            >
+              <span
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brandBlue text-xl text-white"
+                ><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i
+              ></span>
+              <h3 class="mt-6 text-xl font-bold">Design &amp; experience</h3>
+              <p
+                class="copy-justify mt-3 text-sm leading-relaxed text-slate-600"
+              >
+                Shapes clear layouts, useful content, and a consistent visual
+                identity for every screen.
+              </p>
+            </article>
+            <article
+              class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft"
+            >
+              <span
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brandOrange text-lg font-extrabold text-white"
+                aria-label="Gopal Sharma initials"
+                >GS</span
+              >
+              <p
+                class="mt-6 text-xs font-bold uppercase tracking-widest text-brandOrange"
+              >
+                Full-Stack Developer
+              </p>
+              <h3 class="mt-2 text-xl font-bold">Gopal Sharma</h3>
+              <p
+                class="copy-justify mt-3 text-sm leading-relaxed text-slate-600"
+              >
+                Builds and connects the front-end and back-end parts of App
+                Sutra projects.
+              </p>
+            </article>
+            <article
+              class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft"
+            >
+              <span
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brandBlue text-xl text-white"
+                ><i class="fa-solid fa-headset" aria-hidden="true"></i
+              ></span>
+              <h3 class="mt-6 text-xl font-bold">Client success</h3>
+              <p
+                class="copy-justify mt-3 text-sm leading-relaxed text-slate-600"
+              >
+                Keeps communication straightforward and helps each client move
+                from idea to launch.
+              </p>
+            </article>
           </div>
         </div>
       </section>
@@ -254,7 +444,11 @@
           <!-- Brand Column -->
           <div class="md:col-span-5">
             <a href="index.html" class="inline-flex items-center gap-3 mb-4">
-              <img src="logo.png" alt="App Sutra logo" class="w-10 h-10 rounded-xl" />
+              <img
+                src="logo.png"
+                alt="App Sutra logo"
+                class="w-10 h-10 rounded-xl"
+              />
               <div>
                 <span class="text-xl font-extrabold tracking-tight text-white"
                   >App <span class="text-brandOrange">Sutra</span></span
@@ -279,17 +473,23 @@
             </h4>
             <ul class="space-y-2.5 text-sm text-slate-300">
               <li>
-                <a href="index.html#niches" class="hover:text-brandOrange transition"
+                <a
+                  href="index.html#niches"
+                  class="hover:text-brandOrange transition"
                   >Who We Serve</a
                 >
               </li>
               <li>
-                <a href="index.html#pricing" class="hover:text-brandOrange transition"
+                <a
+                  href="index.html#pricing"
+                  class="hover:text-brandOrange transition"
                   >Transparent Pricing</a
                 >
               </li>
               <li>
-                <a href="index.html#demos" class="hover:text-brandOrange transition"
+                <a
+                  href="index.html#demos"
+                  class="hover:text-brandOrange transition"
                   >Live Demos</a
                 >
               </li>
@@ -311,13 +511,23 @@
                 >
               </li>
               <li>
-                <a href="privacy-policy.html" class="hover:text-brandOrange transition">Privacy Policy</a>
+                <a
+                  href="privacy-policy.html"
+                  class="hover:text-brandOrange transition"
+                  >Privacy Policy</a
+                >
               </li>
               <li>
-                <a href="terms.html" class="hover:text-brandOrange transition">Terms of Service</a>
+                <a href="terms.html" class="hover:text-brandOrange transition"
+                  >Terms of Service</a
+                >
               </li>
               <li>
-                <a href="refund-policy.html" class="hover:text-brandOrange transition">Refund Policy</a>
+                <a
+                  href="refund-policy.html"
+                  class="hover:text-brandOrange transition"
+                  >Refund Policy</a
+                >
               </li>
               <li>
                 <a
@@ -366,13 +576,15 @@
             © <span id="current-year">2026</span>
             <strong class="text-white font-semibold">App Sutra</strong>. Crafted
             by
-            <strong class="text-brandOrange font-semibold">Vinay Kumar</strong>.
+            <strong class="text-brandOrange font-semibold"
+              >Er. Vinay Kumar</strong
+            >.
           </p>
           <p>Rewari, Haryana • All Rights Reserved</p>
         </div>
       </div>
     </footer>
-        <script>
+    <script>
       const mobileBtn = document.getElementById("mobile-menu-btn");
       const mobileMenu = document.getElementById("mobile-menu");
       const menuIcon = document.getElementById("menu-icon");
@@ -383,11 +595,13 @@
         menuIcon.classList.toggle("fa-bars", !opening);
         menuIcon.classList.toggle("fa-xmark", opening);
       });
-      document.querySelectorAll(".mobile-link").forEach((link) => link.addEventListener("click", () => {
-        mobileMenu.classList.add("hidden");
-        mobileBtn.setAttribute("aria-expanded", "false");
-        menuIcon.classList.replace("fa-xmark", "fa-bars");
-      }));
+      document.querySelectorAll(".mobile-link").forEach((link) =>
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          mobileBtn.setAttribute("aria-expanded", "false");
+          menuIcon.classList.replace("fa-xmark", "fa-bars");
+        }),
+      );
       const year = document.getElementById("current-year");
       if (year) year.textContent = String(new Date().getFullYear());
     </script>
