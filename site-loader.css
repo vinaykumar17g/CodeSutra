@@ -1,0 +1,106 @@
+#app-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(249, 115, 22, .16), transparent 34%),
+    radial-gradient(circle at 82% 82%, rgba(59, 130, 246, .15), transparent 36%),
+    #0f172a;
+  color: #fff;
+  opacity: 1;
+  visibility: visible;
+}
+
+body.app-loader-active { overflow: hidden; }
+
+#app-loader.is-hidden {
+  display: none;
+}
+
+.app-loader-content {
+  width: min(100%, 360px);
+  text-align: center;
+}
+
+.app-loader-logo-wrap {
+  position: relative;
+  display: grid;
+  width: 96px;
+  height: 96px;
+  place-items: center;
+  margin: 0 auto 25px;
+}
+
+.app-loader-orbit {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-top-color: #f97316;
+  border-right-color: #f97316;
+  border-radius: 50%;
+  animation: app-loader-spin 1.7s linear infinite;
+}
+
+.app-loader-logo {
+  width: 66px;
+  height: 66px;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .25);
+}
+
+.app-loader-brand {
+  margin: 0;
+  font: 800 24px/1.2 Poppins, sans-serif;
+  letter-spacing: -.04em;
+}
+
+.app-loader-brand span { color: #f97316; }
+
+.app-loader-message {
+  margin: 11px 0 0;
+  color: #cbd5e1;
+  font: 400 13px/1.6 Poppins, sans-serif;
+}
+
+.app-loader-track {
+  width: min(100%, 250px);
+  height: 4px;
+  margin: 27px auto 0;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .14);
+}
+
+.app-loader-progress {
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f97316, #fb923c, #fdba74);
+  transform: translateX(-120%);
+  animation: app-loader-progress 1.25s ease-in-out infinite;
+}
+
+.app-loader-caption {
+  margin: 12px 0 0;
+  color: #94a3b8;
+  font: 600 10px/1.5 Poppins, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+@keyframes app-loader-spin { to { transform: rotate(360deg); } }
+@keyframes app-loader-progress { 0% { transform: translateX(-120%); } 55% { transform: translateX(140%); } 100% { transform: translateX(300%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-loader-orbit { animation: none; }
+  .app-loader-progress { animation-timing-function: linear; }
+}
+
+@media (max-width: 480px) {
+  .app-loader-brand { font-size: 22px; }
+  .app-loader-message { font-size: 12px; }
+}
+

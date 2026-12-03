@@ -9,6 +9,9 @@
       content="No complicated tech talk. Get a fast, modern website or mobile app that brings more customers to your Coaching, Shop, Gym, or School — delivered in 5 days."
     />
     <meta name="theme-color" content="#0F172A" />
+    <script>window.__appSutraLoaderMinDuration = 1000;</script>
+    <link rel="stylesheet" href="site-loader.css" />
+    <script src="site-loader.js" defer></script>
     <link rel="icon" type="image/png" href="logo.png" />
     <meta name="color-scheme" content="light" />
 
@@ -132,6 +135,16 @@
   <body
     class="bg-white text-brandBlue antialiased selection:bg-brandOrange selection:text-white overflow-x-hidden"
   >
+    <div id="app-loader" role="status" aria-live="polite" aria-label="Loading App Sutra website">
+      <div class="app-loader-content">
+        <div class="app-loader-logo-wrap"><span class="app-loader-orbit" aria-hidden="true"></span><img class="app-loader-logo" src="logo.png" alt="" /></div>
+        <p class="app-loader-brand">App <span>Sutra</span></p>
+        <p class="app-loader-message">Getting your digital experience ready</p>
+        <div class="app-loader-track" aria-hidden="true"><div class="app-loader-progress"></div></div>
+        <p class="app-loader-caption">Simple websites. Smart apps.</p>
+      </div>
+    </div>
+    <noscript><style>#app-loader { display: none !important; }</style></noscript>
     <!-- Toast / Notification Banner (Non-blocking UI feedback) -->
     <div
       id="toast-banner"

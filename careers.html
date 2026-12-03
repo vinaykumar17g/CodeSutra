@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0F172A" />
+    <link rel="stylesheet" href="site-loader.css" />
+    <script src="site-loader.js" defer></script>
     <link rel="icon" type="image/png" href="logo.png" />
     <meta name="description" content="Check current job openings and career opportunities at App Sutra in Rewari, Haryana." />
     <title>Careers | App Sutra</title>
@@ -34,6 +36,16 @@
     </style>
   </head>
   <body class="bg-white font-sans text-brandBlue antialiased">
+    <div id="app-loader" role="status" aria-live="polite" aria-label="Loading App Sutra website">
+      <div class="app-loader-content">
+        <div class="app-loader-logo-wrap"><span class="app-loader-orbit" aria-hidden="true"></span><img class="app-loader-logo" src="logo.png" alt="" /></div>
+        <p class="app-loader-brand">App <span>Sutra</span></p>
+        <p class="app-loader-message">Getting your digital experience ready</p>
+        <div class="app-loader-track" aria-hidden="true"><div class="app-loader-progress"></div></div>
+        <p class="app-loader-caption">Simple websites. Smart apps.</p>
+      </div>
+    </div>
+    <noscript><style>#app-loader { display: none !important; }</style></noscript>
 <header
       class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/70 transition-all"
     >
@@ -186,8 +198,7 @@
             <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-2xl text-slate-500"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
             <span class="mt-6 inline-flex items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-600"><span class="h-2 w-2 rounded-full bg-slate-400"></span> Hiring status</span>
             <h2 id="vacancy-heading" class="mt-4 text-3xl font-extrabold text-brandBlue sm:text-4xl">No vacancies available right now</h2>
-            <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">We don’t have any open positions at the moment. When a role becomes available, we’ll list the position, responsibilities, and application details here.</p>
-            <p class="mt-6 text-sm font-medium text-slate-500">Please check back later for updates.</p>
+            <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">We don’t have any open positions at the moment. Please check back later for updates.</p>
           </div>
           <div class="mt-8 rounded-2xl border border-brandOrange/20 bg-brandOrange/5 p-6 text-center sm:p-8">
             <h3 class="text-lg font-bold text-brandBlue">Want to learn more about the team?</h3>

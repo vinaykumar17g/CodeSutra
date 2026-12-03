@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0F172A" />
+    <link rel="stylesheet" href="site-loader.css" />
+    <script src="site-loader.js" defer></script>
     <link rel="icon" type="image/png" href="logo.png" />
     <meta
       name="description"
@@ -69,6 +71,16 @@
     </style>
   </head>
   <body class="bg-white font-sans text-brandBlue antialiased">
+    <div id="app-loader" role="status" aria-live="polite" aria-label="Loading App Sutra website">
+      <div class="app-loader-content">
+        <div class="app-loader-logo-wrap"><span class="app-loader-orbit" aria-hidden="true"></span><img class="app-loader-logo" src="logo.png" alt="" /></div>
+        <p class="app-loader-brand">App <span>Sutra</span></p>
+        <p class="app-loader-message">Getting your digital experience ready</p>
+        <div class="app-loader-track" aria-hidden="true"><div class="app-loader-progress"></div></div>
+        <p class="app-loader-caption">Simple websites. Smart apps.</p>
+      </div>
+    </div>
+    <noscript><style>#app-loader { display: none !important; }</style></noscript>
     <header
       class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/70 transition-all"
     >
