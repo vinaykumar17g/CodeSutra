@@ -338,13 +338,13 @@ async function handle(request, response) {
     const amount = Number(body?.amount);
     if (
       !Number.isFinite(amount) ||
-      amount < 500 ||
+      amount < 1 ||
       amount > 1_000_000 ||
       Math.round(amount * 100) !== amount * 100
     ) {
       return sendJson(response, 400, {
         error:
-          "Amount must be between ₹500 and ₹10,00,000, with up to two decimal places.",
+          "Amount must be between ₹1 and ₹10,00,000, with up to two decimal places.",
       });
     }
     const receipt = `as_${crypto.randomUUID().replaceAll("-", "").slice(0, 24)}`;

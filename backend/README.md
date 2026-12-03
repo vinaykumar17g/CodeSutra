@@ -15,7 +15,7 @@ This folder contains the payment API called by the homepage checkout. It creates
 - `GET /api/health` reports whether gateway credentials are configured.
 - `GET /api/razorpay/config` returns only the public key ID.
 - `GET /api/razorpay/orders/:orderId/status` checks a previous order after a browser returns from an external UPI app.
-- `POST /api/razorpay/orders` creates a server-side INR order from ₹500 to ₹10,00,000.
+- `POST /api/razorpay/orders` creates a server-side INR order from ₹1 to ₹10,00,000 (Razorpay's minimum order amount is ₹1).
 - `POST /api/razorpay/verify` validates the checkout HMAC, then checks the payment with Razorpay before confirming captured payments.
 - `POST /api/razorpay/webhook` validates the signature against the raw request body and handles `payment.captured` and `order.paid` events.
 

@@ -158,8 +158,8 @@ export const createOrder = withApi(async (request) => {
   if (!checkRateLimit(request)) return response(request, 429, { error: "Too many payment attempts. Please wait and try again." });
   const body = await readJson(request);
   const amount = Number(body?.amount);
-  if (!Number.isFinite(amount) || amount < 500 || amount > MAX_AMOUNT_RUPEES || Math.round(amount * 100) !== amount * 100) {
-    return response(request, 400, { error: "Amount must be between ₹500 and ₹10,00,000, with up to two decimal places." });
+  if (!Number.isFinite(amount) || amount < 1 || amount > MAX_AMOUNT_RUPEES || Math.round(amount * 100) !== amount * 100) {
+    return response(request, 400, { error: "Amount must be between ₹1 and ₹10,00,000, with up to two decimal places." });
   }
   const order = await razorpayRequest("orders", "POST", {
     amount: Math.round(amount * 100),

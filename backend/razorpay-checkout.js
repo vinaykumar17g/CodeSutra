@@ -43,10 +43,10 @@
 
   async function prepareOrder() {
     const amount = currentAmount();
-    if (!Number.isFinite(amount) || amount < 500 || amount > 1_000_000) {
+    if (!Number.isFinite(amount) || amount < 1 || amount > 1_000_000) {
       readyOrder = null;
       button.disabled = false;
-      setStatus("Enter an amount between ₹500 and ₹10,00,000.", true);
+      setStatus("Enter an amount between ₹1 and ₹10,00,000.", true);
       return;
     }
 
@@ -115,9 +115,9 @@
 
   window.startRazorpayCheckout = function startRazorpayCheckout() {
     const amount = currentAmount();
-    if (!Number.isFinite(amount) || amount < 500 || amount > 1_000_000) {
-      setStatus("Enter an amount between ₹500 and ₹10,00,000.", true);
-      if (typeof window.showToast === "function") window.showToast("Enter an amount between ₹500 and ₹10,00,000.", false);
+    if (!Number.isFinite(amount) || amount < 1 || amount > 1_000_000) {
+      setStatus("Enter an amount between ₹1 and ₹10,00,000.", true);
+      if (typeof window.showToast === "function") window.showToast("Enter an amount between ₹1 and ₹10,00,000.", false);
       return;
     }
     if (!window.Razorpay) {

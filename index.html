@@ -1415,8 +1415,8 @@
               <input
                 id="deposit-custom"
                 type="number"
-                min="500"
-                step="100"
+                min="1"
+                step="0.01"
                 value="2500"
                 class="w-full bg-softSlate border border-slate-200 focus:border-brandOrange rounded-xl px-4 py-3 text-base font-bold text-brandBlue mb-6"
               />
@@ -2022,8 +2022,8 @@
         const amount = Number(
           document.getElementById("deposit-custom")?.value || 0,
         );
-        if (!Number.isFinite(amount) || amount < 500 || amount > 1000000) {
-          showToast("Enter a payment amount between ₹500 and ₹10,00,000.", false);
+        if (!Number.isFinite(amount) || amount < 1 || amount > 1000000) {
+          showToast("Enter a payment amount between ₹1 and ₹10,00,000.", false);
           return;
         }
         if (!window.QRCode) {
